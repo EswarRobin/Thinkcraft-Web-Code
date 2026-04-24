@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en" data-site-admin-default-title="ThinkCraft Academy — AI Curious to AI Serious">
+<head><base href="https://airealm.pro" />
+<meta charset="UTF-8"/>
+<meta name="tc-public-base" content="/Thinkcraft/Nocode"/>
+<script>
+/* Public URL prefix for /assets (tailwind.css, *.json). Infer from pathname first so /Thinkcraft/Nocode/ and /NoCode/ both work; meta is fallback only. */
+(function () {
+  try {
+    var m = document.querySelector("meta[name=tc-public-base]");
+    var metaBase = (m && m.content) ? String(m.content).trim() : "";
+    var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    var path = location.pathname || "";
+
+    if (location.protocol === "file:" || local) {
+      window.__TC_ASSETS = "./assets";
+    } else {
+      var base = "";
+      var segs = path.split("/").filter(function (s) { return s; });
+      for (var i = 0; i < segs.length - 1; i++) {
+        if (segs[i].toLowerCase() === "thinkcraft" && segs[i + 1].toLowerCase() === "nocode") {
+          base = "/" + segs[i] + "/" + segs[i + 1];
+          break;
+        }
+      }
+      if (!base && segs.length && /^nocode$/i.test(segs[0])) {
+        base = "/" + segs[0];
+      }
+      if (!base && metaBase) {
+        base = metaBase.replace(/\/+$/, "");
+        if (base.charAt(0) !== "/") base = "/" + base;
+      }
+      window.__TC_ASSETS = base ? base.replace(/\/+$/, "") + "/assets" : "./assets";
+    }
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = window.__TC_ASSETS + "/tailwind.css";
+    document.head.appendChild(l);
+  } catch (e) {
+    window.__TC_ASSETS = "./assets";
+    var l2 = document.createElement("link");
+    l2.rel = "stylesheet";
+    l2.href = "https://airealm.pro/ThinkCraft/assets/tailwind.css";
+    document.head.appendChild(l2);
+  }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- Academy Control (academy-admin/) can GET /assets/*.json cross-origin when the host sends CORS headers: _headers (Netlify), vercel.json (Vercel), serve.json (npm run serve), assets/.htaccess (Apache). -->
+<title>ThinkCraft Academy — AI Curious to AI Serious</title>
+<!-- Build: npm run build · Live on airealm.pro: /Thinkcraft/Nocode/assets/ (tc-public-base or URL inference). Legacy root deploy: /NoCode/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:#06060e;color:#fff;overflow-x:hidden}
+  ::selection{background:#CCFF00;color:#000}
+
+  /* ── GRID OVERLAY ─────────────────────────────────────── */
+  .grid-bg{
+    background-image:linear-gradient(to right,#ffffff15 1px,transparent 1px),
+                     linear-gradient(to bottom,#ffffff15 1px,transparent 1px);
+    background-size:4rem 4rem;
+  }
+  .grid-bg-dark{
+    background-image:linear-gradient(to right,#4f4f4f2e 1px,transparent 1px),
+                     linear-gradient(to bottom,#4f4f4f2e 1px,transparent 1px);
+    background-size:54px 54px;
+  }
+
+  /* ── TEXT SHADOW 3-D ──────────────────────────────────── */
+  .shadow3d{text-shadow:1px 1px 0 #001A99,2px 2px 0 #001A99,3px 3px 0 #001A99,4px 4px 0 #001A99,5px 5px 0 #001A99,6px 6px 0 #001A99,7px 7px 0 #001A99,8px 8px 0 #001A99,9px 9px 0 #001A99,10px 10px 0 #001A99,12px 12px 0 #001A99}
+  .shadow3d-dark{text-shadow:1px 1px 0 #111,2px 2px 0 #111,3px 3px 0 #111,4px 4px 0 #111,5px 5px 0 #111,6px 6px 0 #111,7px 7px 0 #111}
+
+  /* ── GLASS CARD ───────────────────────────────────────── */
+  .glass{background:rgba(255,255,255,.15);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.3)}
+  .glass-dark{background:rgba(0,0,0,.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)}
+
+  /* ── PARALLAX SECTION ────────────────────────────────── */
+  .parallax-section{position:relative;overflow:hidden;min-height:600px;display:flex;align-items:center;justify-content:center}
+  .parallax-layer{position:absolute;inset:0;background-attachment:fixed;background-size:cover;background-position:center}
+
+  /* ── MARQUEE ─────────────────────────────────────────── */
+  .marquee-track{display:flex;flex-direction:column;gap:1rem}
+  .marquee-reverse{animation-direction:reverse!important}
+  @keyframes marqueeV{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  @keyframes marqueeH{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ── SCROLL STICKY SECTIONS ──────────────────────────── */
+  .sticky-section{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform}
+
+  /* ── TABS ────────────────────────────────────────────── */
+  .tab-progress{height:0%;background:#CCFF00;transition:height linear}
+  .tab-progress.active{animation:tabprogress 5s linear forwards}
+  @keyframes tabprogress{from{height:0%}to{height:100%}}
+
+  /* ── COUNTER ─────────────────────────────────────────── */
+  .counter{display:inline-block}
+
+  /* ── PILL FLOAT DELAYS ───────────────────────────────── */
+  .delay-0{animation-delay:0s}
+  .delay-1{animation-delay:.7s}
+  .delay-2{animation-delay:1.4s}
+  .delay-3{animation-delay:2.1s}
+  .delay-4{animation-delay:2.8s}
+
+  /* ── HORIZONTAL SCROLL MEDIA MENTIONS ───────────────── */
+  .media-track{display:flex;gap:2rem;animation:marqueeH 18s linear infinite;width:max-content}
+
+  /* ── MYSTERY REDACTED ────────────────────────────────── */
+  .redacted{background:#CCFF00;color:#CCFF00;border-radius:3px;user-select:none}
+
+  /* ── SCROLL REVEAL ───────────────────────────────────── */
+  .reveal{opacity:0;transform:translateY(40px) blur(10px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0) blur(0)}
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav.scrolled{background:rgba(0,56,255,.85)!important;backdrop-filter:blur(20px)}
+
+  /* Phone: drop CSS transitions in hero + nav (keeps keyframe animations) */
+  @media (max-width: 767px) {
+    #hero, #hero * {
+      transition: none !important;
+    }
+    #navbar, #navbar * {
+      transition: none !important;
+    }
+  }
+
+  /* ── SECTION SCALE SCROLL EFFECT ────────────────────── */
+  .scale-on-scroll{transform-origin:center top;will-change:transform}
+
+  /* ── MOBILE MENU ─────────────────────────────────────── */
+  #mobile-menu{display:none}
+  #mobile-menu.open{display:flex}
+
+  /* ── 21st.dev–inspired dev UI (curriculum + finale) ───── */
+  .dev21-root{background:#09090b;color:#fafafa}
+  .dev21-grid{
+    background-color:#09090b;
+    background-image:
+      linear-gradient(to right,rgba(63,63,70,.35) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(63,63,70,.35) 1px,transparent 1px);
+    background-size:48px 48px;
+  }
+  .dev21-card{
+    background:rgba(24,24,27,.72);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+  }
+  .dev21-card:hover{
+    border-color:rgba(0,56,255,.35);
+    box-shadow:0 0 0 1px rgba(0,56,255,.15),0 24px 48px -24px rgba(0,0,0,.6);
+    transform:translateY(-2px);
+  }
+  .dev21-shine{
+    background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(0,56,255,.25),transparent 55%);
+  }
+
+  /* ── N8N-style workflow (curriculum) ─────────────────── */
+  .n8n-flow{
+    --n8n-line:#3f3f46;
+    --n8n-line-active:#52525b;
+  }
+  .n8n-flow-chain{padding-left:10px;padding-right:10px;overflow:visible}
+  .session-takeaway{font-size:11px;line-height:1.45;color:rgba(204,255,0,.88);font-weight:600;margin-top:.5rem;padding-top:.5rem;border-top:1px solid rgba(63,63,70,.55)}
+  @media (min-width:768px){.session-takeaway{font-size:12px}}
+  .session-bullets{margin-top:.4rem;padding-left:0;list-style:none}
+  .session-bullets li{position:relative;padding-left:.85rem;font-size:11px;line-height:1.45;color:rgba(161,161,170,.95);margin-top:.25rem}
+  .session-bullets li::before{content:'·';position:absolute;left:0;color:rgba(113,113,122,.9);font-weight:700}
+
+  /* ── Mystery instructor — premium concealed scene ───── */
+  .mystery-scene{position:relative;overflow:hidden;background:#07040f}
+  .mystery-mesh{
+    position:absolute;inset:-20%;
+    background:
+      radial-gradient(ellipse 55% 45% at 15% 25%,rgba(99,102,241,.45),transparent 55%),
+      radial-gradient(ellipse 50% 40% at 85% 15%,rgba(236,72,153,.38),transparent 50%),
+      radial-gradient(ellipse 60% 55% at 75% 85%,rgba(0,56,255,.42),transparent 55%),
+      radial-gradient(ellipse 45% 50% at 10% 75%,rgba(204,255,0,.14),transparent 50%),
+      radial-gradient(ellipse 40% 35% at 50% 50%,rgba(168,85,247,.2),transparent 60%),
+      linear-gradient(165deg,#0a0614 0%,#12081f 35%,#06050c 100%);
+    animation:mystery-shift 18s ease-in-out infinite alternate;
+  }
+  @keyframes mystery-shift{
+    0%{transform:translate(0,0) scale(1)}
+    100%{transform:translate(-2%,1%) scale(1.03)}
+  }
+  .mystery-noise{
+    position:absolute;inset:0;opacity:.04;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(https://airealm.pro/ThinkCraft/%23n)'/%3E%3C/svg%3E");
+  }
+  .mystery-vignette{
+    position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 100px 50px rgba(0,0,0,.55),inset 0 0 200px 80px rgba(10,5,20,.4);
+  }
+  .mystery-scanlines{
+    position:absolute;inset:0;pointer-events:none;opacity:.035;
+    background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.12) 2px,rgba(255,255,255,.12) 3px);
+  }
+  .mystery-glass{
+    background:rgba(12,10,24,.55);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:2rem;
+    box-shadow:0 0 0 1px rgba(139,92,246,.15),0 25px 80px -20px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .mystery-orb{
+    position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;animation:mystery-float 8s ease-in-out infinite;
+  }
+  @keyframes mystery-float{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(12px,-8px)}
+  }
+  .mystery-when-revealed{display:none}
+  .mystery-section--revealed .mystery-when-hidden{display:none!important}
+  .mystery-section--revealed .mystery-when-revealed{display:block!important}
+  #mystery-reveal-photo{display:none}
+  .mystery-stat{
+    position:relative;
+    border-radius:1rem;
+    background:rgba(0,0,0,.4);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(167,139,250,.35);
+    box-shadow:0 8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06),0 0 24px -8px rgba(139,92,246,.25);
+  }
+  .n8n-canvas-dots{
+    background-image:radial-gradient(circle at center,rgba(113,113,122,.35) 1px,transparent 1px);
+    background-size:20px 20px;
+  }
+  .n8n-node{
+    position:relative;
+    background:linear-gradient(165deg,rgba(39,39,42,.95) 0%,rgba(24,24,27,.98) 100%);
+    border:1px solid rgba(63,63,70,.9);
+    border-radius:10px;
+    box-shadow:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
+    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+  }
+  .n8n-node:hover{
+    border-color:rgba(82,82,91,.95);
+    box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 0 1px rgba(0,56,255,.12);
+    transform:translateY(-2px);
+  }
+  .n8n-node__accent{
+    position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;
+  }
+  .n8n-io{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:10px;height:10px;border-radius:50%;
+    background:#27272a;border:2px solid #71717a;
+    z-index:2;
+  }
+  .n8n-io--in{left:-5px}
+  .n8n-io--out{right:-5px}
+  .n8n-io--live{
+    background:#14532d;border-color:#22c55e;
+    box-shadow:0 0 0 3px rgba(34,197,94,.2);
+  }
+  .n8n-wire-v{
+    width:2px;
+    flex:1;
+    min-height:1.25rem;
+    max-height:2.5rem;
+    background:linear-gradient(180deg,var(--n8n-line-active),var(--n8n-line));
+    border-radius:1px;
+  }
+  .n8n-wire-v--glow{
+    background:linear-gradient(180deg,rgba(204,255,0,.5),rgba(0,56,255,.35));
+  }
+  .n8n-connector-cap{
+    width:8px;height:8px;border-radius:50%;
+    background:#52525b;border:2px solid #71717a;
+    flex-shrink:0;
+  }
+  @media (min-width:768px){
+    .n8n-wire-v{min-height:1.5rem;max-height:3rem}
+  }
+
+  /* Session progress + detail modal */
+  .session-article .n8n-node{transition:filter .35s ease,opacity .35s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+  .session-article--todo .n8n-node{filter:grayscale(.82);opacity:.74}
+  .session-article--done .n8n-node{filter:none;opacity:1}
+  .session-article--locked .n8n-node{filter:grayscale(1);opacity:.52}
+  .session-open-btn{position:relative;z-index:3}
+  .session-card-actions .session-card-link--off{pointer-events:none;opacity:.48;cursor:not-allowed;filter:grayscale(.25)}
+  .session-card-actions .session-card-link:not(.session-card-link--off){transition:opacity .15s ease}
+  .session-card-actions .session-card-link:not(.session-card-link--off):hover{opacity:.9}
+  #session-detail-modal{opacity:0;pointer-events:none;transition:opacity .2s ease}
+  #session-detail-modal.open{opacity:1;pointer-events:auto}
+
+  /* Visitor announcement (from assets/site-config.json) */
+  #aca-vpopup-back{opacity:0;pointer-events:none;transition:opacity .25s ease}
+  #aca-vpopup-back.open{opacity:1;pointer-events:auto}
+  #aca-vpopup-card{transform:scale(.96) translateY(12px);opacity:0;transition:transform .28s ease,opacity .28s ease}
+  #aca-vpopup-back.open #aca-vpopup-card{transform:scale(1) translateY(0);opacity:1}
+</style>
+
+<!-- Injected by Thinkcraft/Nocode/inject.php -->
+<meta name="description" content="Thinkcraft Academy — AI Curious to AI Serious (No-code edition). Live sessions, agents, N8N, Supabase, and shipping without writing code." />
+<meta property="og:site_name" content="Thinkcraft Academy" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://airealm.pro/thinkcraft/nocode" />
+<meta property="og:title" content="Thinkcraft Academy — AI Curious to AI Serious (No-code)" />
+<meta property="og:description" content="Free no-code cohort: agents, workflows, and deployment using tools you can drive in plain English." />
+<meta property="og:image" content="https://airealm.pro/airealm-logo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Thinkcraft Academy — No-code AI cohort" />
+<meta name="twitter:description" content="Free live cohort: AI curious to AI serious, no-code edition." />
+<meta name="twitter:image" content="https://airealm.pro/airealm-logo.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Course",
+      "@id": "https://airealm.pro/thinkcraft/nocode#course",
+      "name": "AI Curious to AI Serious — No-code edition",
+      "description": "A free live cohort covering AI agents, automation, memory/RAG concepts, and shipping a real system without traditional coding.",
+      "url": "https://airealm.pro/thinkcraft/nocode",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "Thinkcraft Academy",
+        "url": "https://airealm.pro/thinkcraft/"
+      },
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "courseMode": "online",
+      "availableLanguage": "en"
+    }
+  ]
+}
+</script>
+
+</head>
+<body class="bg-[#06060e]">
+
+<!-- ═══════════════════════════════════════════════
+     SITE HEADER — Powered by + main nav
+═══════════════════════════════════════════════ -->
+<header id="site-header" class="fixed top-0 left-0 w-full z-50 flex flex-col">
+  <!-- Hairline on the very top -->
+  <div class="h-px w-full shrink-0 bg-[#0038FF]" aria-hidden="true"></div>
+  <!-- Ultra-thin banner -->
+  <div class="bg-black shrink-0 border-b border-white/[0.06]">
+    <div class="w-full px-2 py-[3px] sm:py-0.5 flex justify-center items-center leading-none">
+      <a href="https://airealm.pro/" target="_blank" rel="noopener noreferrer" class="text-center text-[9px] sm:text-[10px] font-medium leading-tight text-cyan-400 hover:text-cyan-300 hover:underline underline-offset-1 decoration-cyan-400/50 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-1 focus-visible:outline-cyan-400/70" data-site-url="website">
+        <span class="text-white/40 font-normal">Powered by</span> <span class="font-semibold text-cyan-400">ThinkCraft</span>
+      </a>
+    </div>
+  </div>
+<nav id="navbar" class="relative w-full max-md:transition-none transition-all duration-300 px-3 py-3 sm:px-6 md:py-4 md:px-10">
+  <div class="w-full max-w-7xl mx-auto flex items-center justify-between gap-2 min-h-[2.75rem] max-md:max-w-none">
+
+    <!-- Logo — one bubble: ThinkCraft | Academy -->
+    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 min-w-0 justify-start max-md:flex-initial">
+      <div class="inline-flex items-center gap-2 sm:gap-2.5 rounded-2xl border border-white/30 bg-white/[0.14] backdrop-blur-md px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-md ring-1 ring-black/5">
+        <span class="text-white font-black text-[11px] sm:text-xs md:text-sm tracking-tight leading-none" data-editable="brand.nav" data-admin-label="Nav · brand word">ThinkCraft</span>
+        <span class="h-3.5 w-px bg-white/40 shrink-0" aria-hidden="true"></span>
+        <span class="text-[#CCFF00] font-black text-[11px] sm:text-xs md:text-sm tracking-tight leading-none drop-shadow-[0_0_8px_rgba(204,255,0,0.25)]" data-editable="brand.academy" data-admin-label="Nav · Academy pill">Academy</span>
+      </div>
+      <span class="hidden md:block text-white/50 text-[10px] ml-1">by AIRealm Technologies</span>
+    </div>
+
+    <!-- Floating pill tags (desktop decoration) -->
+    <div class="hidden lg:flex items-center gap-2 absolute left-1/2 -translate-x-1/2">
+      <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold animate-[pillfloat_4s_ease-in-out_infinite]" style="--r:-3deg">Claude AI</span>
+      <span class="px-3 py-1 rounded-full bg-[#CCFF00]/20 border border-[#CCFF00]/40 text-[#CCFF00] text-xs font-semibold animate-[pillfloat_4s_ease-in-out_infinite_.7s]" style="--r:2deg">N8N</span>
+      <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold animate-[pillfloat_4s_ease-in-out_infinite_1.4s]" style="--r:-1deg">Supabase</span>
+      <span class="px-3 py-1 rounded-full bg-brand/30 border border-brand/50 text-white text-xs font-semibold animate-[pillfloat_4s_ease-in-out_infinite_2s]" style="--r:3deg">Vercel</span>
+    </div>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-2">
+      <a href="#about" class="px-4 py-1.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition-colors">About</a>
+      <a href="#sessions" class="px-4 py-1.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition-colors">Sessions</a>
+      <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full bg-[#CCFF00] text-black text-xs font-black hover:scale-105 transition-transform" data-site-url="whatsappChannel">WhatsApp →</a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-btn" type="button" class="md:hidden shrink-0 ml-auto text-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-end" onclick="toggleMenu()" aria-label="Open menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="flex-col gap-2 mt-3 pb-3 md:hidden border-t border-white/10 pt-3">
+    <a href="#about" class="block px-4 py-2 rounded-xl border border-white/20 text-white text-sm" onclick="toggleMenu()">About</a>
+    <a href="#sessions" class="block px-4 py-2 rounded-xl border border-white/20 text-white text-sm" onclick="toggleMenu()">Sessions</a>
+    <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="block px-4 py-2 rounded-xl bg-[#CCFF00] text-black text-sm font-black text-center" onclick="toggleMenu()" data-site-url="whatsappChannel">WhatsApp →</a>
+  </div>
+</nav>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO — Bold staggered typography (BASE·CLUB style)
+═══════════════════════════════════════════════ -->
+<section id="hero" class="bg-[#0038FF] relative overflow-x-hidden max-md:overflow-y-visible md:overflow-hidden flex flex-col min-h-0 md:min-h-screen pt-[6rem] md:pt-[7.35rem] max-md:pb-0">
+  <!-- Grid bg -->
+  <div class="absolute inset-0 grid-bg pointer-events-none z-0"></div>
+
+  <!-- Cohort tag — full width on phone, text wraps -->
+  <div class="relative z-10 flex justify-center mt-3 max-md:mt-3 md:mt-5 px-3 sm:px-4 md:px-4 w-full">
+    <span class="w-full max-w-2xl md:max-w-none md:w-auto px-3 py-2.5 sm:px-4 sm:py-2 rounded-2xl md:rounded-full bg-white/10 border border-white/30 text-white text-[11px] sm:text-xs font-semibold text-center leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
+      <span data-editable="hero.cohort" data-admin-label="Hero · cohort badge">🏕️ Summer Cohort · No-code edition · May 2 – May 30, 2026</span>
+    </span>
+  </div>
+
+  <!-- Massive staggered type -->
+  <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-6 max-md:py-4 md:py-8 max-md:justify-start max-md:flex-none md:min-h-0">
+    <div class="w-full max-w-6xl mx-auto relative">
+
+      <!-- Headlines -->
+      <div class="relative z-[25] max-md:pt-0">
+      <!-- Row 1 — desktop stagger · phone: centered like stack -->
+      <div class="flex w-full justify-center md:justify-start md:pl-[20%] pl-0">
+        <h1 class="shadow3d text-center md:text-left text-[clamp(2.2rem,7vw,90px)] md:text-[clamp(3rem,9vw,110px)] font-black leading-[0.95] max-md:leading-[0.98] tracking-tighter text-[#CCFF00] uppercase" style="font-family:'Arial Black',Impact,sans-serif">
+          <span data-editable="hero.line1" data-admin-label="Hero · headline line 1">AI CURIOUS</span>
+        </h1>
+      </div>
+
+      <!-- Row 2 — center, white (phone: same optical center as line 1) -->
+      <div class="flex w-full justify-center mt-2 max-md:mt-2.5 md:mt-2 max-md:px-1">
+        <h1 class="shadow3d text-[clamp(2.35rem,7.5vw,100px)] md:text-[clamp(3.5rem,11vw,140px)] font-black leading-[0.95] max-md:leading-[1] tracking-tighter text-white uppercase text-center max-md:max-w-[min(100%,22rem)]" style="font-family:'Arial Black',Impact,sans-serif">
+          <span data-editable="hero.line2" data-admin-label="Hero · headline line 2">TO AI SERIOUS.</span>
+        </h1>
+      </div>
+
+      <!-- Row 3 — centered on phone, right stagger on desktop -->
+      <div class="mt-2 max-md:mt-3 md:mt-2 flex w-full justify-center md:justify-end md:pr-[15%] px-1">
+        <h1 class="text-[clamp(1.65rem,5.2vw,72px)] md:text-[clamp(2.25rem,6vw,88px)] font-black leading-[0.95] max-md:leading-[1] tracking-tighter uppercase text-center md:text-right break-words max-md:max-w-[min(100%,20rem)]" style="font-family:'Arial Black',Impact,sans-serif;-webkit-text-stroke:2px #CCFF00;color:transparent">
+          <span data-editable="hero.line3" data-admin-label="Hero · headline line 3">NO-CODE EDITION</span>
+        </h1>
+      </div>
+      </div><!-- end headline stack -->
+
+      <!-- Glass card — desktop bottom-left · hidden on phone -->
+      <div class="hidden md:block absolute z-[15] bottom-[-60px] left-[2%] md:left-[10%] animate-float">
+        <div class="glass rounded-3xl p-4 w-44 rotate-[-10deg] hover:rotate-0 transition-transform duration-500 shadow-2xl">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-xl mb-2">🤖</div>
+          <p class="text-white font-bold text-xs">Live builds</p>
+          <p class="text-white/70 text-[10px] mt-1">140K+ students</p>
+          <div class="mt-2 h-1 w-full rounded bg-white/20"><div class="h-1 w-4/5 rounded bg-[#CCFF00]"></div></div>
+        </div>
+      </div>
+
+      <!-- Yellow WhatsApp — desktop only (phone uses CTA below) -->
+      <div class="hidden md:block absolute z-[35] bottom-[-70px] right-[5%] md:right-[18%]">
+        <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="relative block w-32 h-32 bg-[#CCFF00] rounded-full flex items-center justify-center shadow-2xl rotate-12 hover:scale-105 transition-transform cursor-pointer border-4 border-black/10" data-site-url="whatsappChannel" aria-label="WhatsApp">
+          <div class="absolute inset-1 animate-spin-slow pointer-events-none">
+            <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+              <path id="hero-whatsapp-ring" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none"/>
+              <text font-size="9" font-weight="900" letter-spacing="2" fill="#000" font-family="Arial Black,Impact,sans-serif">
+                <textPath href="#hero-whatsapp-ring" startOffset="0%">WHATSAPP • WHATSAPP • </textPath>
+              </text>
+            </svg>
+          </div>
+          <span class="text-2xl relative z-[1]">⚡</span>
+        </a>
+      </div>
+
+      <!-- Glass card — desktop top-right · hidden on phone -->
+      <div class="hidden md:block absolute z-[15] top-[-40px] right-[2%] md:right-[8%] animate-float-delayed">
+        <div class="glass rounded-3xl p-4 w-44 rotate-[10deg] hover:rotate-0 transition-transform duration-500 shadow-2xl">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center text-xl mb-2">⚡</div>
+          <p class="text-white font-bold text-xs">8 + finale</p>
+          <p class="text-white/70 text-[10px] mt-1">Weekend live sessions</p>
+          <div class="mt-2 flex gap-1">
+            <span class="px-1.5 py-0.5 rounded bg-[#CCFF00] text-black text-[8px] font-black">FREE</span>
+            <span class="px-1.5 py-0.5 rounded bg-white/20 text-white text-[8px]">LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative SVG arrow (left) -->
+      <div class="absolute bottom-[-20px] left-[2%] w-20 h-20 md:w-28 md:h-28 z-10 opacity-90 max-md:hidden">
+        <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" stroke="#CCFF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10,90 C 10,40 40,20 60,50 C 70,65 80,75 95,70"/>
+          <path d="M80,55 L95,70 L85,85"/>
+        </svg>
+      </div>
+
+      <!-- Decorative SVG arrow (right) -->
+      <div class="absolute top-[0] right-[2%] w-20 h-20 md:w-28 md:h-28 z-10 opacity-90 max-md:hidden">
+        <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" stroke="#CCFF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M90,10 C 80,60 60,80 40,60 C 20,40 40,20 60,30"/>
+          <path d="M65,75 L50,80 L55,65"/>
+        </svg>
+      </div>
+
+    </div><!-- end max-w -->
+  </div><!-- end type container -->
+
+  <!-- Description + CTA -->
+  <div class="relative z-[40] text-center px-4 max-md:pb-6 pb-10 md:pb-12 mt-6 md:mt-20 max-md:mt-5">
+    <p class="text-white/80 text-sm md:text-base max-w-xl mx-auto leading-relaxed max-md:leading-relaxed max-md:px-1" data-editable-html="true" data-editable="hero.desc" data-admin-label="Hero · description (HTML ok)">
+      Free cohort: go from curiosity to real outcomes with AI — <strong class="text-white">no coding required</strong>.<br class="hidden md:block"/>
+      Agents, workflows, and deployment using tools you can drive in plain English.
+    </p>
+
+    <!-- Trust line -->
+    <div class="mt-4 flex flex-wrap justify-center gap-3 text-white/60 text-xs font-semibold">
+      <span>140,000+ students</span><span class="text-white/30">·</span>
+      <span>320K+ Instagram</span><span class="text-white/30">·</span>
+      <span>100K+ YouTube</span>
+    </div>
+
+    <!-- Badges -->
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+      <span class="px-3 py-1 rounded-full bg-yellow-400 text-black text-xs font-black">🟡 100% Free</span>
+      <span class="px-3 py-1 rounded-full bg-green-400 text-black text-xs font-black">🟢 Starts May 2</span>
+      <span class="px-3 py-1 rounded-full bg-orange-400 text-black text-xs font-black">🟠 9 Sessions</span>
+    </div>
+
+    <!-- CTA — course access via WhatsApp only -->
+    <div class="mt-6 flex justify-center">
+      <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="px-8 py-3.5 rounded-full bg-[#CCFF00] text-black font-black text-sm hover:scale-105 transition-transform shadow-[0_0_30px_rgba(204,255,0,.4)] inline-flex items-center gap-2" data-editable="hero.cta" data-admin-label="Hero · WhatsApp button text" data-site-url="whatsappChannel">
+        💬 Join on WhatsApp — get the course →
+      </a>
+    </div>
+  </div>
+
+  <!-- White rounded transition into next section -->
+  <div class="relative z-10 h-10 max-md:h-9 md:h-16 bg-[#0038FF] shrink-0">
+    <div class="absolute bottom-0 left-0 w-full h-10 max-md:h-9 md:h-16 bg-white rounded-t-[2rem] max-md:rounded-t-[1.75rem] md:rounded-t-[3rem]"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     WHY FREE — Mountain parallax background + glass cards
+═══════════════════════════════════════════════ -->
+<section id="why-free" class="bg-white relative overflow-hidden py-20 px-4">
+  <!-- Animated mountain silhouette layers (CSS only) -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <!-- Sky gradient -->
+    <div class="absolute inset-0 bg-gradient-to-b from-blue-100 via-blue-50 to-white"></div>
+    <!-- Stars -->
+    <div class="absolute top-0 left-0 w-full h-1/2" id="stars-bg"></div>
+    <!-- Mountain layer 3 (far) -->
+    <svg class="absolute bottom-0 left-0 w-full opacity-10" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <path d="M0,400 L0,280 L180,120 L360,200 L540,80 L720,180 L900,60 L1080,160 L1260,100 L1440,200 L1440,400 Z" fill="#0038FF"/>
+    </svg>
+    <!-- Mountain layer 2 -->
+    <svg class="absolute bottom-0 left-0 w-full opacity-15" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <path d="M0,400 L0,320 L200,180 L400,260 L600,140 L800,240 L1000,120 L1200,200 L1440,160 L1440,400 Z" fill="#0038FF"/>
+    </svg>
+    <!-- Mountain layer 1 (near) -->
+    <svg class="absolute bottom-0 left-0 w-full opacity-20" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <path d="M0,400 L0,360 L240,220 L480,300 L720,200 L960,280 L1200,230 L1440,260 L1440,400 Z" fill="#001A99"/>
+    </svg>
+
+    <!-- Animated parallax cyclists -->
+    <div class="absolute bottom-8 left-0 w-full h-8 overflow-hidden">
+      <div class="flex gap-32 animate-[marqueeH_15s_linear_infinite] w-max">
+        <span class="text-2xl">🚴</span><span class="text-2xl">🚴</span><span class="text-2xl">🚴</span>
+        <span class="text-2xl">🚴</span><span class="text-2xl">🚴</span><span class="text-2xl">🚴</span>
+        <span class="text-2xl">🚴</span><span class="text-2xl">🚴</span><span class="text-2xl">🚴</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto text-center">
+    <div class="reveal" data-delay="0">
+      <h2 class="text-4xl md:text-6xl font-black text-gray-900 tracking-tight">
+        <span data-editable="why.heading" data-admin-label="Why free · main heading">Wait… this is actually free?</span>
+      </h2>
+      <p class="mt-3 text-xl md:text-2xl font-semibold text-[#0038FF]">
+        <span data-editable="why.sub" data-admin-label="Why free · subheading">Yes. And here's exactly why.</span>
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="reveal bg-white/80 backdrop-blur-md border border-blue-100 rounded-3xl p-8 text-left shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all" data-delay="100">
+        <div class="text-3xl mb-4">💙</div>
+        <h3 class="text-lg font-black text-gray-900 mb-3" data-editable="why.card1.title" data-admin-label="Why free · card 1 title">Learning should not have a price tag</h3>
+        <p class="text-gray-600 text-sm leading-relaxed" data-editable="why.card1.body" data-admin-label="Why free · card 1 text">Every student — whether in a metro city or a small town — deserves access to the best AI education. This cohort is built on that belief.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="reveal bg-[#0038FF] rounded-3xl p-8 text-left shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all" data-delay="200">
+        <div class="text-3xl mb-4">🚀</div>
+        <h3 class="text-lg font-black text-white mb-3" data-editable="why.card2.title" data-admin-label="Why free · card 2 title">This is bigger than a course</h3>
+        <p class="text-blue-200 text-sm leading-relaxed" data-editable-html="true" data-editable="why.card2.body" data-admin-label="Why free · card 2 (HTML ok)">Over 140,000 students have already gone through Raul's programs. This isn't just content — it's a movement to take people from <span class="text-[#CCFF00] font-bold">AI Curious to AI Serious.</span></p>
+        <div class="mt-4 px-3 py-2 rounded-2xl bg-white/10 inline-block">
+          <span class="text-[#CCFF00] font-black text-sm">140,000+ students</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="reveal bg-[#CCFF00] rounded-3xl p-8 text-left shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all" data-delay="300">
+        <div class="text-3xl mb-4">💪</div>
+        <h3 class="text-lg font-black text-black mb-3" data-editable="why.card3.title" data-admin-label="Why free · card 3 title">You don't pay with money — you pay with effort</h3>
+        <p class="text-black/70 text-sm leading-relaxed" data-editable="why.card3.body" data-admin-label="Why free · card 3 text">Show up. Build your project. Submit it at the end. That's all that's expected from you.</p>
+        <div class="mt-4 inline-block px-3 py-1.5 rounded-full bg-black text-[#CCFF00] text-xs font-black">FREE FOREVER</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT RAUL — Timeline blur-in animation
+═══════════════════════════════════════════════ -->
+<section id="about" class="bg-gray-50 py-16 sm:py-20 md:py-24 px-3 sm:px-4 overflow-x-hidden">
+  <div class="max-w-6xl mx-auto w-full min-w-0">
+    <div class="flex flex-col lg:flex-row gap-10 lg:gap-12 items-start min-w-0">
+
+      <!-- Left: Avatar + stats -->
+      <div class="reveal lg:w-5/12 w-full min-w-0 flex flex-col items-center lg:items-start" data-delay="0">
+        <!-- Avatar gradient -->
+        <div class="w-48 h-48 md:w-60 md:h-60 rounded-[3rem] bg-gradient-to-br from-[#0038FF] via-blue-500 to-[#CCFF00] flex items-center justify-center shadow-2xl shadow-blue-500/30 relative overflow-hidden">
+          <img id="about-avatar-img" src="https://lh3.googleusercontent.com/d/1sDBYzbc08bzIlvLjf445maPuYBSHndS4" alt="Raul John Aju" class="absolute inset-0 w-full h-full object-cover z-10" width="240" height="240" decoding="async" referrerpolicy="no-referrer"/>
+          <span id="about-avatar-fallback" class="hidden text-7xl md:text-8xl font-black text-white opacity-90 relative z-0" style="font-family:'Arial Black',sans-serif">RJA</span>
+          <div class="absolute bottom-3 right-3 w-8 h-8 bg-[#CCFF00] rounded-full flex items-center justify-center text-sm z-20">🏆</div>
+        </div>
+
+        <!-- Stats grid -->
+        <div class="mt-8 grid grid-cols-2 gap-4 w-full max-w-xs">
+          <div class="bg-white rounded-2xl p-4 text-center shadow-md border border-gray-100">
+            <p class="text-2xl font-black text-[#0038FF]"><span class="counter" data-target="320">0</span>K+</p>
+            <p class="text-xs text-gray-500 mt-1">Instagram</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 text-center shadow-md border border-gray-100">
+            <p class="text-2xl font-black text-[#0038FF]"><span class="counter" data-target="100">0</span>K+</p>
+            <p class="text-xs text-gray-500 mt-1">YouTube</p>
+          </div>
+          <div class="bg-[#0038FF] rounded-2xl p-4 text-center shadow-md">
+            <p class="text-2xl font-black text-white"><span class="counter" data-target="140">0</span>K+</p>
+            <p class="text-xs text-blue-200 mt-1">Students</p>
+          </div>
+          <div class="bg-[#CCFF00] rounded-2xl p-4 text-center shadow-md">
+            <p class="text-2xl font-black text-black"><span class="counter" data-target="10">0</span>+</p>
+            <p class="text-xs text-black/60 mt-1">AI Tools Built</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Timeline animated content -->
+      <div class="lg:w-7/12 w-full min-w-0 max-w-full">
+        <div class="reveal" data-delay="0">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#0038FF] text-white text-[10px] sm:text-xs font-bold mb-3 sm:mb-4">ABOUT THE CREATOR</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl md:text-6xl font-black text-gray-900 tracking-tight leading-[1.1] sm:leading-tight reveal break-words [overflow-wrap:anywhere]" data-delay="100">
+          <span data-editable="about.name" data-admin-label="About · name">Raul John Aju</span>
+        </h2>
+
+        <p class="text-[#0038FF] font-bold text-lg sm:text-xl mt-2 reveal break-words" data-delay="150" data-editable="about.tagline" data-admin-label="About · tagline">AI Kid of India 🇮🇳</p>
+
+        <p class="mt-5 sm:mt-6 text-gray-700 text-base sm:text-lg leading-relaxed reveal break-words [overflow-wrap:anywhere] text-pretty max-w-full" data-delay="200" data-editable-html="true" data-editable="about.bio1" data-admin-label="About · bio paragraph 1 (HTML)">
+          Founder &amp; CTO of AIRealm Technologies.
+          <br/>
+          <span class="text-[#0038FF] font-bold border-b-2 border-[#0038FF] border-dotted">7× TEDx Speaker.</span>
+          <span class="text-orange-600 font-bold border-b-2 border-orange-400 border-dotted ml-1">2× winner of India's biggest AI buildathon.</span>
+        </p>
+        <p class="mt-4 text-gray-700 text-sm sm:text-base leading-relaxed reveal break-words [overflow-wrap:anywhere] text-pretty max-w-full" data-delay="250" data-editable-html="true" data-editable="about.bio2" data-admin-label="About · bio paragraph 2 (HTML)">
+          Built 10+ real-world AI tools and taught over
+          <span class="text-green-600 font-bold border-b-2 border-green-400 border-dotted">140,000 students</span>
+          across schools, colleges, and companies globally.
+        </p>
+
+        <!-- Media mentions marquee -->
+        <div class="mt-8 reveal overflow-hidden" data-delay="300">
+          <p class="text-xs text-gray-400 font-semibold uppercase tracking-widest mb-3">Featured in</p>
+          <div class="relative overflow-hidden">
+            <div class="flex gap-6 media-track text-gray-400 font-bold text-sm">
+              <span>Bloomberg</span><span>•</span>
+              <span>India Today</span><span>•</span>
+              <span>Economic Times</span><span>•</span>
+              <span>NDTV</span><span>•</span>
+              <span>Business Today</span><span>•</span>
+              <span>The Hindu</span><span>•</span>
+              <span>Manorama</span><span>•</span>
+              <!-- Repeat -->
+              <span>Bloomberg</span><span>•</span>
+              <span>India Today</span><span>•</span>
+              <span>Economic Times</span><span>•</span>
+              <span>NDTV</span><span>•</span>
+              <span>Business Today</span><span>•</span>
+              <span>The Hindu</span><span>•</span>
+              <span>Manorama</span><span>•</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 reveal" data-delay="350">
+          <a href="https://airealm.pro/raul" class="inline-flex flex-wrap items-center gap-2 text-[#0038FF] font-bold text-sm sm:text-base hover:gap-4 transition-all break-words max-w-full" data-site-url="aboutProfile">
+            <span class="min-w-0">View full profile →</span>
+            <span class="w-8 h-8 shrink-0 rounded-full bg-[#0038FF] text-white flex items-center justify-center text-xs">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     WHAT YOU WILL BUILD — Vertical Tabs
+═══════════════════════════════════════════════ -->
+<section id="build" class="bg-white py-24 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <h2 class="text-3xl md:text-5xl font-black text-gray-900 tracking-tight" data-editable-html="true" data-editable="build.heading" data-admin-label="Build section · main heading (HTML)">
+        By the end, you won't just understand AI…<br/>
+        <span class="text-[#0038FF]">you'll have shipped a real AI system.</span>
+      </h2>
+      <p class="mt-4 text-gray-500 font-medium" data-editable="build.sub" data-admin-label="Build section · subtitle">No-code edition — prompts, tools, and execution.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- LEFT: Tabs -->
+      <div class="lg:col-span-5 order-2 lg:order-1">
+        <div id="build-tabs" class="flex flex-col">
+
+          <!-- Tab 1 -->
+          <button class="build-tab group relative flex items-start gap-4 py-8 text-left border-t border-gray-200 first:border-0 active-tab" data-tab="0" onclick="switchBuildTab(0)">
+            <div class="absolute left-[-16px] top-0 bottom-0 w-[2px] bg-gray-200">
+              <div class="tab-bar-fill absolute top-0 left-0 w-full bg-[#0038FF] origin-top" id="fill-0" style="height:0%"></div>
+            </div>
+            <span class="text-[10px] font-medium mt-1 opacity-50 tabular-nums">/01</span>
+            <div class="flex flex-col gap-2 flex-1">
+              <span class="text-2xl md:text-3xl font-light tracking-tight text-gray-900">AI Agent</span>
+              <div class="tab-desc overflow-hidden" id="desc-0">
+                <p class="text-gray-500 text-sm leading-relaxed pb-2">An assistant that can read your emails, apply to jobs, organize files, and take actions on your behalf.</p>
+              </div>
+            </div>
+          </button>
+
+          <!-- Tab 2 -->
+          <button class="build-tab group relative flex items-start gap-4 py-8 text-left border-t border-gray-200" data-tab="1" onclick="switchBuildTab(1)">
+            <div class="absolute left-[-16px] top-0 bottom-0 w-[2px] bg-gray-200">
+              <div class="tab-bar-fill absolute top-0 left-0 w-full bg-[#0038FF] origin-top" id="fill-1" style="height:0%"></div>
+            </div>
+            <span class="text-[10px] font-medium mt-1 opacity-50 tabular-nums">/02</span>
+            <div class="flex flex-col gap-2 flex-1">
+              <span class="text-2xl md:text-3xl font-light tracking-tight text-gray-400 group-[.active-tab]:text-gray-900">Full Backend System</span>
+              <div class="tab-desc overflow-hidden hidden" id="desc-1">
+                <p class="text-gray-500 text-sm leading-relaxed pb-2">Powered by N8N and Supabase — with memory, workflows, and real data handling.</p>
+              </div>
+            </div>
+          </button>
+
+          <!-- Tab 3 -->
+          <button class="build-tab group relative flex items-start gap-4 py-8 text-left border-t border-gray-200" data-tab="2" onclick="switchBuildTab(2)">
+            <div class="absolute left-[-16px] top-0 bottom-0 w-[2px] bg-gray-200">
+              <div class="tab-bar-fill absolute top-0 left-0 w-full bg-[#0038FF] origin-top" id="fill-2" style="height:0%"></div>
+            </div>
+            <span class="text-[10px] font-medium mt-1 opacity-50 tabular-nums">/03</span>
+            <div class="flex flex-col gap-2 flex-1">
+              <span class="text-2xl md:text-3xl font-light tracking-tight text-gray-400">Live Website</span>
+              <div class="tab-desc overflow-hidden hidden" id="desc-2">
+                <p class="text-gray-500 text-sm leading-relaxed pb-2">A real chat interface deployed online where your AI lives and works.</p>
+              </div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Visual panel -->
+      <div class="lg:col-span-7 order-1 lg:order-2">
+        <div class="relative rounded-[2.5rem] overflow-hidden aspect-[4/3] border border-gray-200 shadow-2xl bg-gray-50">
+          <!-- Tab visual 0 -->
+          <div class="tab-visual absolute inset-0 flex flex-col items-center justify-center p-8 transition-all duration-500" id="visual-0">
+            <div class="w-full max-w-sm glass-dark rounded-2xl p-6 bg-[#06060e]">
+              <div class="flex items-center gap-2 mb-4">
+                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                <span class="ml-2 text-white/40 text-xs">AI Agent Dashboard</span>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-lg">📧</span><span class="text-white/80 text-sm">Reading your emails...</span>
+                  <span class="ml-auto text-green-400 text-xs animate-pulse">●</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-lg">💼</span><span class="text-white/80 text-sm">Applying to jobs...</span>
+                  <span class="ml-auto text-[#CCFF00] text-xs">✓</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-lg">📁</span><span class="text-white/80 text-sm">Organizing files...</span>
+                  <span class="ml-auto text-blue-400 text-xs animate-pulse">●</span>
+                </div>
+              </div>
+              <div class="mt-4 p-3 rounded-xl bg-[#0038FF] text-center">
+                <p class="text-white text-xs font-bold">Your AI is working 24/7 ⚡</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab visual 1 -->
+          <div class="tab-visual absolute inset-0 flex flex-col items-center justify-center p-8 transition-all duration-500 opacity-0 pointer-events-none" id="visual-1">
+            <div class="w-full max-w-sm space-y-3">
+              <div class="rounded-2xl bg-[#0038FF] p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#0038FF] font-black text-sm">N8N</div>
+                <div>
+                  <p class="text-white font-bold text-sm">N8N Workflow</p>
+                  <p class="text-blue-200 text-xs">12 nodes connected</p>
+                </div>
+                <div class="ml-auto w-3 h-3 rounded-full bg-green-400 animate-pulse"></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex-1 rounded-2xl bg-gray-900 p-4">
+                  <div class="w-8 h-8 rounded-lg bg-emerald-500 mb-2 flex items-center justify-center text-xs font-black">SB</div>
+                  <p class="text-white text-xs font-bold">Supabase</p>
+                  <p class="text-gray-400 text-[10px]">Memory layer</p>
+                </div>
+                <div class="flex-1 rounded-2xl bg-gray-900 p-4">
+                  <div class="w-8 h-8 rounded-lg bg-purple-500 mb-2 flex items-center justify-center text-xs font-black">AI</div>
+                  <p class="text-white text-xs font-bold">Claude API</p>
+                  <p class="text-gray-400 text-[10px]">Brain layer</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-[#CCFF00] p-4 text-center">
+                <p class="text-black text-xs font-black">RAG System Active ✓</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab visual 2 -->
+          <div class="tab-visual absolute inset-0 flex flex-col items-center justify-center p-8 transition-all duration-500 opacity-0 pointer-events-none" id="visual-2">
+            <div class="w-full max-w-sm rounded-2xl overflow-hidden border border-gray-200 shadow-xl bg-white">
+              <div class="bg-gray-100 px-4 py-3 flex items-center gap-2">
+                <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-400"></div><div class="w-3 h-3 rounded-full bg-yellow-400"></div><div class="w-3 h-3 rounded-full bg-green-400"></div></div>
+                <div class="flex-1 bg-white rounded-full px-3 py-1 text-gray-400 text-[10px]">my-agent.vercel.app</div>
+              </div>
+              <div class="p-4 space-y-3">
+                <div class="flex gap-3 items-end">
+                  <div class="w-7 h-7 rounded-full bg-[#0038FF] flex items-center justify-center text-white text-[10px] font-black flex-shrink-0">AI</div>
+                  <div class="bg-gray-100 rounded-2xl rounded-bl-none px-3 py-2 text-gray-800 text-xs">Hey! I'm your AI assistant 👋 What can I do for you?</div>
+                </div>
+                <div class="flex gap-3 items-end justify-end">
+                  <div class="bg-[#0038FF] rounded-2xl rounded-br-none px-3 py-2 text-white text-xs">Schedule my week please!</div>
+                  <div class="w-7 h-7 rounded-full bg-[#CCFF00] flex items-center justify-center text-black text-[10px] font-black flex-shrink-0">Me</div>
+                </div>
+                <div class="flex items-center gap-2 p-2 rounded-xl border border-gray-200 mt-2">
+                  <input class="flex-1 text-xs text-gray-400 outline-none bg-transparent" placeholder="Type your message..." readonly/>
+                  <div class="w-6 h-6 rounded-full bg-[#0038FF] flex items-center justify-center">
+                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="px-4 pb-3 flex items-center justify-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-green-600 text-[10px] font-bold">Live on Vercel ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .caveat { font-family: 'Caveat', cursive; }
+</style>
+
+<!-- ═══════════════════════════════════════════════
+     CURRICULUM — N8N-style connected workflow nodes
+═══════════════════════════════════════════════ -->
+<section id="sessions" class="dev21-root dev21-grid dev21-shine n8n-flow n8n-canvas-dots relative overflow-hidden py-20 md:py-28 px-4 border-t border-white/[0.06]">
+  <div class="max-w-2xl mx-auto relative z-10">
+    <div class="text-center mb-10 reveal">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-white/10 bg-white/[0.03] text-[11px] font-mono font-medium text-zinc-400 tracking-wide" data-editable-html="true" data-editable="cur.badge" data-admin-label="Curriculum · top badge (HTML)">
+        Curriculum · N8N-style flow · <a href="https://21st.dev" target="_blank" rel="noopener noreferrer" class="text-[#CCFF00] hover:underline">21st.dev</a>
+      </span>
+    </div>
+
+    <div class="text-center mb-10 reveal">
+      <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight" data-editable="cur.title" data-admin-label="Curriculum · section title">8 live sessions + 1 finale</h2>
+      <p class="mt-3 text-zinc-500 text-xs font-mono" data-editable="cur.sub" data-admin-label="Curriculum · subtitle">Each block = one session · Date under the node · Wires = order</p>
+      <div class="mt-6 text-left n8n-node p-5 pl-5 border border-zinc-700/80 bg-zinc-900/40">
+        <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2" data-editable="cur.overviewLabel" data-admin-label="Curriculum · overview box label">Course overview</p>
+        <p class="text-zinc-300 text-sm leading-relaxed" data-editable-html="true" data-editable="cur.overview" data-admin-label="Curriculum · overview body (HTML)">Session-by-session you go <strong class="text-white">from &ldquo;what even is an agent?&rdquo;</strong> to <strong class="text-white">a live stack</strong>: Claude Co-work, N8N in Docker, APIs &amp; webhooks, Supabase memory/RAG, Google AI Studio + <a href="https://21st.dev" class="text-[#CCFF00] hover:underline" target="_blank" rel="noopener noreferrer">21st.dev</a> for UI, Cursor for a real chat front-end, Vercel to go public, and RTOT prompting to get quality every time. <span class="text-zinc-400">Hands-on — tools and builds, not slide theory.</span></p>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center n8n-flow-chain">
+      <!-- Session 1 -->
+      <article class="w-full reveal relative session-article" data-delay="0" data-session-id="1" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5">
+          <span class="n8n-node__accent" style="background:#f59e0b"></span>
+          <span class="n8n-io n8n-io--in n8n-io--live" title="Start"></span>
+          <span class="n8n-io n8n-io--out" title="Output"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-zinc-600/80 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">🎬</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">Session 01</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">What is an AI Agent? — Claude &amp; Co-work</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Taught by Raul</p>
+              <p class="text-zinc-300 text-xs leading-relaxed mt-2 border-t border-zinc-700/60 pt-2">Chatbots only answer questions. <strong class="text-zinc-100">Agents take actions</strong> — read Gmail, use the browser, organise files, run pipelines. Raul shows Claude <strong class="text-zinc-100">Co-work</strong> live: LinkedIn job applications, phone → Downloads cleanup, and a full content workflow (including dispatch, skills, scheduling).</p>
+              <ul class="session-bullets">
+                <li>LLM vs agent — question-answering vs doing things for you</li>
+                <li>Skills (.md), dispatch (parent + parallel sub-tasks), scheduled runs</li>
+                <li>Koda stack + media pipeline hooks (e.g. Remotion / Fal-style automation ideas)</li>
+              </ul>
+              <p class="caveat text-base text-[#CCFF00]/90 mt-2 font-semibold">This is where your mind gets blown 🤯</p>
+              <p class="session-takeaway">Takeaway: agents turn AI from a chat window into a <strong class="text-[#CCFF00]">personal assistant that can act while you&rsquo;re away</strong>.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-02">Saturday, May 2</time>
+        <div class="flex flex-col items-center py-2">
+          <div class="n8n-wire-v n8n-wire-v--glow"></div>
+          <div class="n8n-connector-cap mt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Session 2 -->
+      <article class="w-full reveal relative session-article" data-delay="40" data-session-id="2" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5">
+          <span class="n8n-node__accent" style="background:#4A7C59"></span>
+          <span class="n8n-io n8n-io--in"></span>
+          <span class="n8n-io n8n-io--out"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-zinc-600/80 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">🐳</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">Session 02</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">Docker + N8N — Build Your First Agent</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Mystery co-instructor · identity revealed Session 5</p>
+              <p class="text-zinc-300 text-xs leading-relaxed mt-2 border-t border-zinc-700/60 pt-2">You install <strong class="text-zinc-100">Docker Desktop</strong> and run <strong class="text-zinc-100">N8N</strong> locally (free image — no card). Then you watch three real automations, then wire your own first flow in the visual editor.</p>
+              <ul class="session-bullets">
+                <li>Demos: long YouTube → infographic; Gmail assistant (read / send / calendar); inbox sort + auto-reply</li>
+                <li>Triggers, nodes, 700+ app integrations — <strong class="text-zinc-200">LLM + memory + tools</strong> as the agent shape</li>
+                <li>Build: trigger → AI node → Gmail (or similar) action</li>
+              </ul>
+              <p class="session-takeaway">Takeaway: N8N in Docker is a <strong class="text-[#CCFF00]">free, private automation engine</strong> — set it up once, keep building.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-03">Sunday, May 3</time>
+        <div class="flex flex-col items-center py-2">
+          <div class="n8n-wire-v n8n-wire-v--glow"></div>
+          <div class="n8n-connector-cap mt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Session 3 -->
+      <article class="w-full reveal relative session-article" data-delay="80" data-session-id="3" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5">
+          <span class="n8n-node__accent" style="background:#0038FF"></span>
+          <span class="n8n-io n8n-io--in"></span>
+          <span class="n8n-io n8n-io--out"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-zinc-600/80 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">🔌</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">Session 03</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">APIs &amp; Webhooks — Connecting the World</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Raul (APIs &amp; MCP) + mystery instructor (webhooks &amp; connectors)</p>
+              <p class="text-zinc-300 text-xs leading-relaxed mt-2 border-t border-zinc-700/60 pt-2"><strong class="text-zinc-100">APIs</strong> are how two apps talk (like Uber pinging Maps). <strong class="text-zinc-100">MCP</strong> is the AI-native layer so models use pre-built tools instead of reinventing glue code. <strong class="text-zinc-100">Webhooks</strong> are the doorbell: your workflow wakes up when data arrives.</p>
+              <ul class="session-bullets">
+                <li>GET vs POST in plain English (read the menu vs place the order)</li>
+                <li>Webhook test URL vs production in N8N</li>
+                <li>Live shortcuts: Claude connectors → <strong class="text-zinc-200">Canva</strong> poster + <strong class="text-zinc-200">Spotify</strong> playlist</li>
+              </ul>
+              <p class="session-takeaway">Takeaway: <strong class="text-[#CCFF00]">APIs let your agent talk out</strong>; <strong class="text-[#CCFF00]">webhooks let the world talk back</strong> in real time.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-09">Saturday, May 9</time>
+        <div class="flex flex-col items-center py-2">
+          <div class="n8n-wire-v n8n-wire-v--glow"></div>
+          <div class="n8n-connector-cap mt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Session 4 -->
+      <article class="w-full reveal relative session-article" data-delay="120" data-session-id="4" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5">
+          <span class="n8n-node__accent" style="background:#10b981"></span>
+          <span class="n8n-io n8n-io--in"></span>
+          <span class="n8n-io n8n-io--out"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-zinc-600/80 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">🧠</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">Session 04</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">Supabase — Memory, DB &amp; RAG</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Taught by Raul</p>
+              <p class="text-zinc-300 text-xs leading-relaxed mt-2 border-t border-zinc-700/60 pt-2">Real products <strong class="text-zinc-100">store data</strong>. Supabase (Postgres under the hood) is your agent&rsquo;s memory: signups, chat history, documents. You&rsquo;ll connect a form, use the SQL editor, and plug vectors + embeddings so the agent can <strong class="text-zinc-100">answer from your files (RAG)</strong> via N8N.</p>
+              <ul class="session-bullets">
+                <li>Tables, auth, RLS basics, vector search</li>
+                <li>Upload a doc → query it through the agent</li>
+                <li>Optional: run Supabase locally with Docker for offline practice</li>
+              </ul>
+              <p class="session-takeaway">Takeaway: Supabase gives your agent <strong class="text-[#CCFF00]">durable memory</strong> — users, docs, and smart retrieval.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-10">Sunday, May 10</time>
+        <div class="flex flex-col items-center py-2">
+          <div class="n8n-wire-v n8n-wire-v--glow"></div>
+          <div class="n8n-connector-cap mt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Session 5 -->
+      <article class="w-full reveal relative session-article" data-delay="160" data-session-id="5" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5">
+          <span class="n8n-node__accent" style="background:#8b5cf6"></span>
+          <span class="n8n-io n8n-io--in"></span>
+          <span class="n8n-io n8n-io--out"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-zinc-600/80 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">🎨</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">Session 05</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">Google AI Studio — Landing Page Build-Off</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Mystery co-instructor + Raul (friendly build-off)</p>
+              <p class="text-zinc-300 text-xs leading-relaxed mt-2 border-t border-zinc-700/60 pt-2"><strong class="text-zinc-100">Google AI Studio</strong> turns plain-English descriptions into working UI (Gemini). You&rsquo;ll see <strong class="text-zinc-100">prompt chaining</strong> — use Claude to write the perfect brief for Gemini — plus <a href="https://21st.dev" class="text-[#CCFF00] hover:underline" target="_blank" rel="noopener noreferrer">21st.dev</a> prompts for hero, features, testimonials, nav, and polish (Pinterest / Spline-style inspiration).</p>
+              <ul class="session-bullets">
+                <li>Land the key sections: hero, features, social proof, FAQ, footer</li>
+                <li>Vibe coding: describe it → ship it — <strong class="text-zinc-200">no manual HTML/CSS</strong> required</li>
+              </ul>
+              <p class="session-takeaway">Takeaway: you can ship a <strong class="text-[#CCFF00]">credible, animated landing page in under an hour</strong> with AI.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-16">Saturday, May 16</time>
+        <div class="flex flex-col items-center py-2">
+          <div class="n8n-wire-v n8n-wire-v--glow"></div>
+          <div class="n8n-connector-cap mt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Session 6 -->
+      <article class="w-full reveal relative session-article" data-delay="200" data-session-id="6" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5">
+          <span class="n8n-node__accent" style="background:#ec4899"></span>
+          <span class="n8n-io n8n-io--in"></span>
+          <span class="n8n-io n8n-io--out"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-zinc-600/80 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">💻</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">Session 06</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">Cursor — Chat Front-End for Your Agent</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Taught by Raul</p>
+              <p class="text-zinc-300 text-xs leading-relaxed mt-2 border-t border-zinc-700/60 pt-2"><strong class="text-zinc-100">Cursor</strong> is an AI code editor: you describe the UI, it edits the files. Raul hooks your <strong class="text-zinc-100">N8N public webhook</strong> into a React chat page, routes questions through Supabase RAG, and drops in premium sections via <strong class="text-zinc-100">21st.dev prompts</strong> — still without hand-writing code line by line.</p>
+              <ul class="session-bullets">
+                <li>Local dev server: see N8N ↔ Supabase ↔ UI working together</li>
+                <li>Next step preview: deploy in Session 7</li>
+              </ul>
+              <p class="session-takeaway">Takeaway: Cursor is the <strong class="text-[#CCFF00]">bridge from backend agent to shareable chat UI</strong>.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-17">Sunday, May 17</time>
+        <div class="flex flex-col items-center py-2">
+          <div class="n8n-wire-v n8n-wire-v--glow"></div>
+          <div class="n8n-connector-cap mt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Session 7 -->
+      <article class="w-full reveal relative session-article" data-delay="240" data-session-id="7" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5">
+          <span class="n8n-node__accent" style="background:#0038FF"></span>
+          <span class="n8n-io n8n-io--in"></span>
+          <span class="n8n-io n8n-io--out"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-zinc-600/80 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">🚀</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">Session 07</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">Deploy Free — GitHub + Vercel</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Mystery co-instructor · identity revealed Session 5</p>
+              <p class="text-zinc-300 text-xs leading-relaxed mt-2 border-t border-zinc-700/60 pt-2">If it only runs on <code class="text-zinc-400 bg-zinc-800/80 px-1 rounded text-[10px]">localhost</code>, no one else can use it. This session walks through the fastest free path: <strong class="text-zinc-100">push from Google AI Studio → GitHub</strong>, then <strong class="text-zinc-100">import to Vercel → Deploy</strong> for a public URL in about a minute. Plus <strong class="text-zinc-100">custom domains</strong> so it looks client-ready.</p>
+              <ul class="session-bullets">
+                <li>Why hosting matters for sharing &amp; selling a build</li>
+                <li>Course docs include a troubleshooting walkthrough</li>
+              </ul>
+              <p class="session-takeaway">Takeaway: <strong class="text-[#CCFF00]">GitHub + Vercel ≈ free, pro deployment in minutes</strong> — no server rent.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-23">Saturday, May 23</time>
+        <div class="flex flex-col items-center py-2">
+          <div class="n8n-wire-v n8n-wire-v--glow"></div>
+          <div class="n8n-connector-cap mt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Session 8 -->
+      <article class="w-full reveal relative session-article" data-delay="280" data-session-id="8" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5">
+          <span class="n8n-node__accent" style="background:#f59e0b"></span>
+          <span class="n8n-io n8n-io--in"></span>
+          <span class="n8n-io n8n-io--out"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-zinc-600/80 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">✍️</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">Session 08</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">Prompt Engineering — Quality on Demand</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Taught by Raul</p>
+              <p class="text-zinc-300 text-xs leading-relaxed mt-2 border-t border-zinc-700/60 pt-2">Everything you&rsquo;ve built rides on how you ask. Raul teaches <strong class="text-zinc-100">RTOT</strong> — <strong class="text-zinc-200">Role, Task, Output, Tone</strong> — plus three practical modes: zero-shot (no examples), one-shot (one example), and chain-of-thought (step-by-step back-and-forth). Expect live examples + quick challenges.</p>
+              <ul class="session-bullets">
+                <li>Role = who the model acts as · Task = what to do · Output = format · Tone = voice</li>
+                <li>Few-shot pattern for trickier requests</li>
+              </ul>
+              <p class="session-takeaway">Takeaway: <strong class="text-[#CCFF00]">better prompts → better outputs</strong> — RTOT is your default checklist.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-24">Sunday, May 24</time>
+        <div class="flex flex-col items-center py-2">
+          <div class="n8n-wire-v n8n-wire-v--glow"></div>
+          <div class="n8n-connector-cap mt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Session 9 — Finale node -->
+      <article class="w-full reveal relative session-article" data-delay="320" data-session-id="9" data-session-video="" data-session-extra="">
+        <div class="n8n-node w-full p-4 pl-5 pr-5 ring-1 ring-[#CCFF00]/20 hover:ring-[#CCFF00]/40 transition-shadow">
+          <span class="n8n-node__accent" style="background:#CCFF00"></span>
+          <span class="n8n-io n8n-io--in"></span>
+          <span class="n8n-io n8n-io--out n8n-io--live" title="Finale"></span>
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-zinc-800/90 border border-[#CCFF00]/30 flex items-center justify-center text-xl shrink-0 shadow-inner relative overflow-hidden">
+              <img class="session-icon-img absolute inset-0 w-full h-full object-cover hidden z-10" alt="" decoding="async"/>
+              <span class="session-icon-fallback relative z-0 text-xl">🎉</span>
+            </div>
+            <div class="min-w-0 flex-1 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] text-[#CCFF00] uppercase tracking-wider">Session 09</span>
+                <span class="session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border border-zinc-600/60 text-zinc-500">Soon</span>
+                <span class="text-[10px] font-mono text-amber-200/70">Finale</span>
+              </div>
+              <h3 class="text-white font-semibold text-sm md:text-base leading-snug mt-1">Live finale — submit your build</h3>
+              <p class="text-zinc-500 text-[11px] font-mono mt-1">Raul + mystery co-instructor · ship a project for live review</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 session-card-actions">
+                <a href="#" class="session-card-link session-card-video text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-[#0038FF]/90 border border-blue-400/25 text-white">Watch →</a>
+                <a href="#" class="session-card-link session-card-extra hidden text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200">Extra →</a>
+                <button type="button" class="session-open-btn text-[10px] font-mono uppercase tracking-wide px-3 py-2 rounded-lg bg-zinc-800/90 border border-zinc-600/90 text-zinc-200 hover:border-[#CCFF00]/45 hover:text-white transition-colors">Details</button>
+                <a href="#finale" class="text-[10px] font-mono text-zinc-400 hover:text-[#CCFF00] underline-offset-2 hover:underline py-2 self-center">Finale →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <time class="block text-center mt-3 font-mono text-[11px] md:text-xs text-[#CCFF00]/90 tracking-wide" datetime="2026-05-30">Saturday, May 30, 2026</time>
+      </article>
+    </div>
+
+    <div class="mt-12 text-center reveal">
+      <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#CCFF00] text-black text-sm font-bold hover:opacity-95 transition-opacity" data-editable="cur.whatsapp" data-admin-label="Curriculum · WhatsApp CTA text" data-site-url="whatsappChannel">
+        Join on WhatsApp for session links →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SESSION 9 FINALE — 21st.dev–inspired (no loud gradient)
+═══════════════════════════════════════════════ -->
+<section id="finale" class="dev21-root dev21-grid relative overflow-hidden py-20 md:py-28 px-4 border-t border-white/[0.06]">
+  <div class="absolute inset-0 dev21-shine pointer-events-none"></div>
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-center reveal">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-white/10 bg-white/[0.03] text-[11px] font-mono font-medium text-zinc-400 tracking-wide mb-6">
+        Session 09 · Live finale · <a href="https://21st.dev" target="_blank" rel="noopener noreferrer" class="text-[#CCFF00] hover:underline">21st.dev</a>-inspired
+      </span>
+      <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">The live finale</h2>
+      <p class="mt-3 font-mono text-sm text-zinc-500">Saturday, May 30, 2026</p>
+      <p class="mt-6 text-zinc-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto" data-editable-html="true" data-editable="finale.intro" data-admin-label="Finale · intro (HTML)">
+        Not a recording — a live stream where <strong class="text-zinc-200">Raul and the mystery co-instructor</strong> review submitted projects together. Top build gets a shout-out on Instagram (<strong class="text-zinc-200">300K+</strong> audience).
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-3 reveal" data-delay="80">
+      <div class="dev21-card p-5 flex gap-4 items-start">
+        <span class="text-2xl shrink-0">📤</span>
+        <div>
+          <p class="text-white font-semibold text-sm">Submit your project</p>
+          <p class="text-zinc-500 text-xs mt-1 leading-relaxed">Share your live deployment link in the community channel.</p>
+        </div>
+      </div>
+      <div class="dev21-card p-5 flex gap-4 items-start">
+        <span class="text-2xl shrink-0">🎙️</span>
+        <div>
+          <p class="text-white font-semibold text-sm">Reviewed live</p>
+          <p class="text-zinc-500 text-xs mt-1 leading-relaxed">Real-time reactions and feedback on stream.</p>
+        </div>
+      </div>
+      <div class="dev21-card p-5 flex gap-4 items-start">
+        <span class="text-2xl shrink-0">🏆</span>
+        <div>
+          <p class="text-white font-semibold text-sm">Best project spotlight</p>
+          <p class="text-zinc-500 text-xs mt-1 leading-relaxed">Featured on Raul&apos;s Instagram.</p>
+        </div>
+      </div>
+      <div class="dev21-card p-5 flex gap-4 items-start">
+        <span class="text-2xl shrink-0">💬</span>
+        <div>
+          <p class="text-white font-semibold text-sm">Community learnings</p>
+          <p class="text-zinc-500 text-xs mt-1 leading-relaxed">See what everyone shipped — learn from real builds.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex justify-center reveal" data-delay="120">
+      <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#0038FF] text-white text-sm font-bold border border-white/10 hover:bg-[#0048ff] transition-colors" data-site-url="whatsappChannel">
+        Get finale + submission details on WhatsApp →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     MYSTERY INSTRUCTOR — premium concealed scene
+═══════════════════════════════════════════════ -->
+<section id="mystery" class="mystery-scene py-28 md:py-36 px-4 relative">
+  <div class="mystery-mesh" aria-hidden="true"></div>
+  <div class="mystery-noise" aria-hidden="true"></div>
+  <div class="mystery-scanlines" aria-hidden="true"></div>
+  <div class="mystery-vignette" aria-hidden="true"></div>
+  <div class="mystery-orb w-64 h-64 md:w-96 md:h-96 bg-violet-600 top-[5%] left-[-5%]" style="animation-delay:0s" aria-hidden="true"></div>
+  <div class="mystery-orb w-80 h-80 md:w-[28rem] md:h-[28rem] bg-fuchsia-600 bottom-[-8%] right-[-10%]" style="animation-delay:1.5s" aria-hidden="true"></div>
+  <div class="mystery-orb w-56 h-56 bg-[#0038FF] top-[35%] right-[5%] opacity-40" style="animation-delay:3s" aria-hidden="true"></div>
+  <div class="mystery-orb w-48 h-48 bg-[#CCFF00] bottom-[25%] left-[10%] opacity-25" style="animation-delay:2s" aria-hidden="true"></div>
+
+  <div class="max-w-3xl mx-auto relative z-10">
+    <div class="mystery-glass px-8 py-12 md:px-12 md:py-16 text-center reveal">
+      <span id="mystery-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-fuchsia-400/30 bg-gradient-to-r from-violet-500/15 to-fuchsia-500/15 text-[10px] md:text-xs font-black tracking-[0.2em] text-fuchsia-200/90 uppercase mb-10">Classified · Co-instructor</span>
+
+      <div class="relative mx-auto w-44 h-44 md:w-56 md:h-56 mb-8" data-delay="0">
+        <div class="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-violet-500/40 via-fuchsia-500/25 to-[#0038FF]/35 blur-xl scale-110 animate-pulse"></div>
+        <div class="relative w-full h-full rounded-[2rem] overflow-hidden border border-white/15 shadow-[0_0_60px_-10px_rgba(168,85,247,.5)] bg-gradient-to-b from-zinc-800/90 to-black/80">
+          <div class="mystery-when-hidden absolute inset-0 flex items-center justify-center">
+            <span class="text-7xl md:text-8xl select-none" style="filter:blur(14px);opacity:.35" aria-hidden="true">👤</span>
+            <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-violet-500/10 pointer-events-none"></span>
+            <span class="absolute text-5xl md:text-6xl font-black text-white/5 tracking-widest" style="filter:blur(6px)">???</span>
+          </div>
+          <img id="mystery-reveal-photo" alt="" class="absolute inset-0 z-[2] w-full h-full object-cover" width="320" height="320" decoding="async"/>
+          <div id="mystery-photo-fallback" class="mystery-when-revealed absolute inset-0 z-[1] flex items-center justify-center bg-gradient-to-b from-violet-950/80 to-black text-4xl md:text-5xl font-black tracking-tight text-violet-100"></div>
+        </div>
+        <div class="mystery-when-hidden absolute -top-3 -right-3 w-[4.5rem] h-[4.5rem] bg-[#CCFF00] rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(204,255,0,.45)] border-2 border-black/20">
+          <div class="absolute inset-1 animate-spin-slow">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <path id="cp2" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none"/>
+              <text font-size="9" font-weight="900" fill="#000" font-family="Arial Black,sans-serif">
+                <textPath href="#cp2" startOffset="0%">REDACTED • REDACTED • </textPath>
+              </text>
+            </svg>
+          </div>
+          <span class="text-lg relative z-[1]" aria-hidden="true">🔒</span>
+        </div>
+        <div class="mystery-when-revealed absolute -top-3 -right-3 w-[4.5rem] h-[4.5rem] bg-emerald-500/90 rounded-full items-center justify-center shadow-[0_0_40px_rgba(16,185,129,.5)] border-2 border-black/20 text-2xl flex" aria-hidden="true">✓</div>
+      </div>
+
+      <h2 id="mystery-headline" class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-200 to-fuchsia-200 tracking-tight reveal" data-delay="80" style="text-shadow:0 0 40px rgba(168,85,247,.3)">Identity withheld</h2>
+      <p id="mystery-tagline" class="mt-3 text-sm md:text-base font-medium text-violet-200/70 reveal" data-delay="120">Industry-grade operator · Face &amp; name unlock on <strong class="text-[#CCFF00]">Session 5</strong></p>
+      <p id="mystery-subline" class="mt-2 text-xs text-zinc-500 font-mono reveal" data-delay="130">They co-teach several modules — listed as &ldquo;mystery co-instructor&rdquo; in the curriculum above.</p>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left reveal" data-delay="180">
+        <div class="mystery-stat p-4 relative z-[1]">
+          <div class="mystery-when-hidden flex items-center gap-3">
+            <span class="redacted text-sm px-2 shrink-0">████████</span>
+            <span class="text-white/75 text-sm">clients served · <strong class="text-fuchsia-300">250+</strong></span>
+          </div>
+          <p id="mystery-stat-r1" class="mystery-when-revealed text-white/85 text-sm leading-relaxed"></p>
+        </div>
+        <div class="mystery-stat p-4 relative z-[1]">
+          <div class="mystery-when-hidden flex items-center gap-3">
+            <span class="redacted text-sm px-2 shrink-0">████████</span>
+            <span class="text-white/75 text-sm">automations built · <strong class="text-violet-300">1,000+</strong></span>
+          </div>
+          <p id="mystery-stat-r2" class="mystery-when-revealed text-white/85 text-sm leading-relaxed"></p>
+        </div>
+        <div class="mystery-stat p-4 relative z-[1]">
+          <div class="mystery-when-hidden flex items-center gap-3">
+            <span class="redacted text-sm px-2 shrink-0">████████</span>
+            <span class="text-white/75 text-sm">industries · <strong class="text-cyan-300/90">multiple</strong></span>
+          </div>
+          <p id="mystery-stat-r3" class="mystery-when-revealed text-white/85 text-sm leading-relaxed"></p>
+        </div>
+        <div class="mystery-stat p-4 relative z-[1]">
+          <div class="mystery-when-hidden flex items-center gap-3">
+            <span class="redacted text-sm px-2 shrink-0">████████</span>
+            <span class="text-white/75 text-sm">identity · <strong class="text-[#CCFF00]">[CLASSIFIED]</strong></span>
+          </div>
+          <p id="mystery-stat-r4" class="mystery-when-revealed text-white/85 text-sm leading-relaxed"></p>
+        </div>
+      </div>
+
+      <p id="mystery-foot-1" class="mt-10 text-zinc-400 text-base md:text-lg font-medium leading-relaxed reveal" data-delay="220">Raul knows exactly who this is. The reveal is worth showing up for.</p>
+      <p id="mystery-foot-2" class="mt-2 text-white/90 text-lg md:text-xl font-bold reveal" data-delay="260">Premium energy. Zero spoilers.</p>
+      <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center justify-center gap-2 px-10 py-3.5 rounded-full font-black text-sm bg-gradient-to-r from-[#CCFF00] to-lime-300 text-black hover:opacity-95 transition-opacity shadow-[0_0_50px_rgba(204,255,0,.35)] reveal" data-delay="300" data-site-url="whatsappChannel">Get the reveal on WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIALS — 3D Marquee columns
+═══════════════════════════════════════════════ -->
+<section id="testimonials" class="bg-[#06060e] py-24 px-4">
+  <div class="max-w-5xl mx-auto text-center mb-12 reveal">
+    <span class="inline-block px-4 py-2 rounded-full border border-white/20 text-white/60 text-xs font-bold mb-4" data-editable="testimonials.badge" data-admin-label="Testimonials · badge">STUDENT FEEDBACK</span>
+    <h2 class="text-3xl md:text-5xl font-black text-white tracking-tight" data-editable-html="true" data-editable="testimonials.heading" data-admin-label="Testimonials · heading (HTML)">Join 140,000+ learners<br/>already building with AI</h2>
+    <p class="mt-4 text-white/50 text-sm md:text-base max-w-2xl mx-auto leading-relaxed" data-editable="testimonials.sub" data-admin-label="Testimonials · subtitle">Real quotes from workshops and sessions — chosen for clarity, outcomes, and credibility.</p>
+  </div>
+
+  <!-- 3D Perspective marquee container -->
+  <div class="relative mx-auto max-w-4xl h-96 overflow-hidden rounded-2xl border border-white/10 [perspective:400px]">
+    <div class="flex flex-row items-center gap-4 h-full" style="transform:translateX(-60px) translateY(0) translateZ(-80px) rotateX(18deg) rotateY(-8deg) rotateZ(18deg)">
+
+      <!-- Column 1 — down -->
+      <div class="flex flex-col gap-3 shrink-0 animate-[marqueeV_28s_linear_infinite]" id="col1"></div>
+      <!-- Column 2 — up -->
+      <div class="flex flex-col gap-3 shrink-0 animate-[marqueeV_32s_linear_infinite_reverse]" id="col2"></div>
+      <!-- Column 3 — down -->
+      <div class="flex flex-col gap-3 shrink-0 animate-[marqueeV_25s_linear_infinite]" id="col3"></div>
+      <!-- Column 4 — up -->
+      <div class="hidden md:flex flex-col gap-3 shrink-0 animate-[marqueeV_30s_linear_infinite_reverse]" id="col4"></div>
+
+    </div>
+
+    <!-- Gradient overlays -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-[#06060e]"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#06060e]"></div>
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-[#06060e]"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-[#06060e]"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     WHO IS THIS FOR — Creative bento cards
+═══════════════════════════════════════════════ -->
+<section id="audience" class="bg-white py-24 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <h2 class="text-3xl md:text-5xl font-black text-gray-900 tracking-tight" data-editable="audience.heading" data-admin-label="Audience · heading">This course is for you if…</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Students -->
+      <div class="reveal bg-[#0038FF] rounded-[2.5rem] p-8 flex flex-col relative overflow-hidden hover:-translate-y-2 transition-transform" data-delay="0">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -translate-x-4 -translate-y-4"></div>
+        <!-- Floating code snippet decoration -->
+        <div class="absolute bottom-4 right-4 opacity-20 font-mono text-[10px] text-white text-right leading-relaxed">
+          const ai = new<br/>Agent("claude")<br/>await ai.build()
+        </div>
+        <span class="text-5xl mb-4 relative z-10">🎓</span>
+        <h3 class="text-2xl font-black text-white relative z-10">Students</h3>
+        <p class="mt-3 text-blue-200 text-sm leading-relaxed relative z-10">You want to actually build something, not just watch tutorials.</p>
+      </div>
+
+      <!-- Professionals -->
+      <div class="reveal bg-[#CCFF00] rounded-[2.5rem] p-8 flex flex-col relative overflow-hidden hover:-translate-y-2 transition-transform" data-delay="100">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-black/5 rounded-full -translate-x-4 -translate-y-4"></div>
+        <!-- Clock decoration -->
+        <div class="absolute bottom-4 right-4 opacity-20">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <span class="text-5xl mb-4 relative z-10">💼</span>
+        <h3 class="text-2xl font-black text-black relative z-10">Professionals</h3>
+        <p class="mt-3 text-black/70 text-sm leading-relaxed relative z-10">You want to automate work and save hours every day.</p>
+      </div>
+
+      <!-- Founders -->
+      <div class="reveal bg-[#06060e] border border-white/10 rounded-[2.5rem] p-8 flex flex-col relative overflow-hidden hover:-translate-y-2 transition-transform" data-delay="200">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-[#0038FF]/10 rounded-full -translate-x-4 -translate-y-4"></div>
+        <!-- Rocket decoration -->
+        <div class="absolute bottom-4 right-4 opacity-20 text-6xl">🚀</div>
+        <span class="text-5xl mb-4 relative z-10">🚀</span>
+        <h3 class="text-2xl font-black text-white relative z-10">Founders</h3>
+        <p class="mt-3 text-white/50 text-sm leading-relaxed relative z-10">You want to build AI products without hiring developers.</p>
+      </div>
+
+    </div>
+
+    <!-- Bottom line -->
+    <div class="mt-12 text-center reveal">
+      <p class="text-3xl md:text-5xl font-black text-gray-900 tracking-tight" data-editable-html="true" data-editable="audience.footer" data-admin-label="Audience · bottom line (HTML)">
+        If you can type in English,<br/>
+        <span class="text-[#0038FF]">you can do this.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CTA — Final call to action
+═══════════════════════════════════════════════ -->
+<section id="cta" class="bg-[#0038FF] py-24 px-4 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#CCFF00]/10 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-white/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto text-center">
+    <div class="reveal">
+      <p class="text-white/60 text-sm font-semibold tracking-wide uppercase mb-3" data-editable="cta.label" data-admin-label="CTA · small label">AI Curious to AI Serious</p>
+      <h2 class="text-5xl md:text-8xl font-black text-white tracking-tight leading-none" style="font-family:'Arial Black',Impact,sans-serif" data-editable-html="true" data-editable="cta.heading" data-admin-label="CTA · main heading (HTML)">
+        Join 140,000+<br/><span class="text-[#CCFF00]">learners.</span>
+      </h2>
+      <p class="mt-6 text-white/70 text-lg md:text-xl font-medium" data-editable="cta.sub" data-admin-label="CTA · subtitle">
+        Free · No-code edition · All updates on WhatsApp.
+      </p>
+    </div>
+
+    <div class="reveal mt-8 flex flex-wrap justify-center gap-4" data-delay="100">
+      <div class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold">📅 Starts May 2</div>
+      <div class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold">🗓️ Weekends</div>
+      <div class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold">⏱️ Live finale May 30</div>
+    </div>
+
+    <div class="reveal mt-10 flex justify-center" data-delay="200">
+      <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="px-10 py-4 rounded-full bg-[#CCFF00] text-black font-black text-base hover:scale-105 transition-transform shadow-[0_0_40px_rgba(204,255,0,.5)] inline-flex items-center gap-2" data-editable="cta.button" data-admin-label="CTA · button text" data-site-url="whatsappChannel">
+        💬 Open WhatsApp channel →
+      </a>
+    </div>
+
+    <p class="reveal mt-6 text-white/50 text-sm" data-delay="300" data-editable="cta.note" data-admin-label="CTA · footnote">Session links and reminders are posted only on the official channel.</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="bg-[#06060e] border-t border-white/10 py-16 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+
+      <!-- Logo + tagline -->
+      <div>
+        <div class="flex items-center gap-1.5 mb-3">
+          <div class="bg-white text-black font-black text-xs px-3 py-1.5 rounded-2xl rounded-bl-sm"><span data-editable="footer.brand" data-admin-label="Footer · brand">ThinkCraft</span></div>
+          <div class="bg-[#CCFF00] text-black font-black text-xs px-3 py-1.5 rounded-full"><span data-editable="footer.academy" data-admin-label="Footer · Academy">Academy</span></div>
+        </div>
+        <p class="text-white/40 text-sm" data-editable="footer.line1" data-admin-label="Footer · line 1">An initiative by AIRealm Technologies Pvt. Ltd.</p>
+        <p class="text-white/60 text-sm font-semibold mt-1" data-editable="footer.line2" data-admin-label="Footer · line 2">Taking India from AI Curious to AI Serious.</p>
+      </div>
+
+      <!-- Links -->
+      <div class="flex flex-wrap gap-4">
+        <a href="#" class="text-white/50 text-sm hover:text-white transition-colors flex items-center gap-1.5" data-site-url="youtube">
+          <span class="w-5 h-5 rounded bg-red-600 flex items-center justify-center text-white text-[8px] font-black">YT</span>
+          YouTube
+        </a>
+        <a href="#" class="text-white/50 text-sm hover:text-white transition-colors flex items-center gap-1.5" data-site-url="instagram">
+          <span class="w-5 h-5 rounded bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center text-white text-[8px] font-black">IG</span>
+          Instagram
+        </a>
+        <a href="https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L" target="_blank" rel="noopener noreferrer" class="text-white/50 text-sm hover:text-white transition-colors flex items-center gap-1.5" data-site-url="whatsappChannel">
+          <span class="w-5 h-5 rounded bg-green-600 flex items-center justify-center text-white text-[8px] font-black">WA</span>
+          WhatsApp
+        </a>
+        <a href="https://airealm.pro" class="text-white/50 text-sm hover:text-white transition-colors" data-site-url="website">airealm.pro</a>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-white/30 text-xs">
+      <p data-editable="footer.legal" data-admin-label="Footer · legal line">A course by Raul John Aju &amp; Mystery Instructor · Free for all</p>
+      <p data-editable="footer.tag" data-admin-label="Footer · tiny tag">Built with curiosity ✦</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Visitor announcement (configured via external Academy admin → assets/site-config.json) -->
+<div id="aca-vpopup-back" class="fixed inset-0 z-[275] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" aria-hidden="true">
+  <div id="aca-vpopup-card" class="relative max-w-md w-full rounded-2xl border border-white/15 bg-zinc-900 p-6 shadow-2xl">
+    <button type="button" id="aca-vpopup-x" class="absolute top-3 right-3 text-zinc-500 hover:text-white text-xl leading-none" aria-label="Close">×</button>
+    <h3 id="aca-vpopup-title" class="text-white font-bold text-lg pr-8"></h3>
+    <div id="aca-vpopup-body" class="mt-3 text-sm text-zinc-400 leading-relaxed"></div>
+    <a id="aca-vpopup-cta" href="#" class="mt-5 inline-flex rounded-full bg-[#CCFF00] text-black font-bold text-xs px-5 py-2.5"></a>
+  </div>
+</div>
+
+<!-- Session detail popup (published schedule + watch links) -->
+<div id="session-detail-modal" class="fixed inset-0 z-[265] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+  <div class="bg-zinc-900 border border-white/12 rounded-2xl p-5 max-w-lg w-full shadow-2xl max-h-[88vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="session-detail-title">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <p id="session-detail-label" class="text-zinc-500 text-[10px] font-mono uppercase tracking-wider">Session</p>
+        <h3 id="session-detail-title" class="text-white font-bold text-lg mt-0.5 leading-snug"></h3>
+        <p id="session-detail-date" class="text-[#CCFF00]/90 text-xs font-mono mt-1"></p>
+      </div>
+      <button type="button" id="session-detail-close" class="shrink-0 text-zinc-500 hover:text-white text-2xl leading-none p-1" aria-label="Close">×</button>
+    </div>
+    <p id="session-detail-locked-msg" class="hidden mt-3 text-amber-200/95 text-xs leading-relaxed rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2"></p>
+    <div id="session-detail-bullets" class="mt-4 text-xs text-zinc-400 leading-relaxed space-y-1.5"></div>
+    <div id="session-detail-popup" class="hidden mt-4 pt-3 border-t border-zinc-700/50">
+      <p class="text-violet-300/90 text-[10px] font-mono uppercase tracking-wider mb-1">From organisers</p>
+      <p class="session-detail-popup-body text-zinc-300 text-sm whitespace-pre-wrap"></p>
+    </div>
+    <div id="session-detail-links" class="mt-4 flex flex-col gap-2"></div>
+    <a id="session-detail-finale-jump" href="#finale" class="hidden mt-3 inline-flex text-sm text-[#CCFF00] hover:underline font-semibold">Go to finale section →</a>
+    <p class="mt-4 text-zinc-600 text-[10px] leading-relaxed">Session status (Soon / Available / Live / Complete) comes from <code class="text-zinc-500">assets/public-course-state.json</code>. Watch / Extra links and notes come from <code class="text-zinc-500">assets/site-config.json</code> (edit in the separate Academy admin app, then upload both files next to the public site).</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+// ── Nav scroll effect ────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Mobile menu ──────────────────────────────────
+function toggleMenu() {
+  const m = document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+}
+
+// ── Scroll reveal ────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const delay = e.target.dataset.delay || 0;
+      setTimeout(() => e.target.classList.add('visible'), +delay);
+    }
+  });
+}, { threshold: 0.15 });
+reveals.forEach(r => revealObs.observe(r));
+
+// ── Counter animation ────────────────────────────
+const counters = document.querySelectorAll('.counter');
+const cntObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = +e.target.dataset.target;
+      let start = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) { start = target; clearInterval(timer); }
+        e.target.textContent = Math.floor(start);
+      }, 25);
+      cntObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => cntObs.observe(c));
+
+// ── Build Tabs ────────────────────────────────────
+let buildTab = 0;
+let buildTimer;
+
+function switchBuildTab(i) {
+  clearInterval(buildTimer);
+  buildTab = i;
+  applyBuildTab(i);
+  startBuildTimer();
+}
+
+function applyBuildTab(i) {
+  [0,1,2].forEach(j => {
+    // Visuals
+    const v = document.getElementById('visual-'+j);
+    v.style.opacity = j===i ? '1' : '0';
+    v.style.pointerEvents = j===i ? 'auto' : 'none';
+
+    // Descriptions
+    const d = document.getElementById('desc-'+j);
+    d.classList.toggle('hidden', j!==i);
+
+    // Progress bars
+    const f = document.getElementById('fill-'+j);
+    f.style.transition = 'none';
+    f.style.height = '0%';
+    f.getBoundingClientRect(); // force reflow
+
+    // Tab buttons active state
+    const btns = document.querySelectorAll('.build-tab');
+    btns[j].querySelectorAll('span:last-child')[0]?.classList.toggle('text-gray-900', j===i);
+    btns[j].querySelectorAll('span:last-child')[0]?.classList.toggle('text-gray-400', j!==i);
+  });
+
+  // Animate current fill
+  const fill = document.getElementById('fill-'+i);
+  fill.style.transition = 'height 5s linear';
+  setTimeout(()=>fill.style.height = '100%', 10);
+}
+
+function startBuildTimer() {
+  buildTimer = setInterval(() => {
+    buildTab = (buildTab + 1) % 3;
+    applyBuildTab(buildTab);
+  }, 5000);
+}
+
+applyBuildTab(0);
+startBuildTimer();
+
+// ── Site config (assets/site-config.json) + HTML defaults ─────────────
+window.__siteConfig = { version: 1 };
+
+async function loadSiteConfig() {
+  try {
+    const res = await fetch(window.__TC_ASSETS + '/site-config.json', { cache: 'no-store' });
+    if (res.ok) {
+      const j = await res.json();
+      if (j && typeof j === 'object') window.__siteConfig = j;
+    }
+  } catch (_) {}
+}
+
+const DEFAULT_ABOUT_AVATAR_URL = 'https://lh3.googleusercontent.com/d/1sDBYzbc08bzIlvLjf445maPuYBSHndS4';
+const DEFAULT_SITE_URLS = {
+  whatsappChannel: 'https://whatsapp.com/channel/0029Vb72aVZ8PgsCxfV0fY0L',
+  youtube: '#',
+  instagram: '#',
+  website: 'https://airealm.pro',
+  aboutProfile: 'https://airealm.pro/raul',
+  aboutAvatar: DEFAULT_ABOUT_AVATAR_URL,
+};
+const DEFAULT_PAGE_TITLE = document.documentElement.getAttribute('data-site-admin-default-title') || document.title;
+
+function readSiteContentMap() {
+  const c = window.__siteConfig && window.__siteConfig.content;
+  return c && typeof c === 'object' && !Array.isArray(c) ? c : {};
+}
+
+function applySiteContent() {
+  const map = readSiteContentMap();
+  document.title = map['page.title'] != null && map['page.title'] !== '' ? map['page.title'] : DEFAULT_PAGE_TITLE;
+  document.querySelectorAll('[data-editable]').forEach(el => {
+    const k = el.getAttribute('data-editable');
+    if (!k || map[k] === undefined || map[k] === null) return;
+    if (el.getAttribute('data-editable-html') === 'true') el.innerHTML = map[k];
+    else el.textContent = map[k];
+  });
+}
+
+function readSiteUrls() {
+  const u = window.__siteConfig && window.__siteConfig.siteUrls;
+  return u && typeof u === 'object' && !Array.isArray(u) ? u : {};
+}
+
+function applySiteUrls() {
+  const u = readSiteUrls();
+  document.querySelectorAll('[data-site-url]').forEach(el => {
+    const k = el.getAttribute('data-site-url');
+    if (!k) return;
+    const val = u[k] != null ? String(u[k]).trim() : '';
+    const fallback = DEFAULT_SITE_URLS[k] != null ? DEFAULT_SITE_URLS[k] : el.getAttribute('href') || '#';
+    el.setAttribute('href', val || fallback);
+  });
+}
+
+function applyAboutAvatar() {
+  const u = readSiteUrls();
+  const img = document.getElementById('about-avatar-img');
+  const fb = document.getElementById('about-avatar-fallback');
+  if (!img || !fb) return;
+  const builtin =
+    (DEFAULT_SITE_URLS.aboutAvatar != null ? String(DEFAULT_SITE_URLS.aboutAvatar).trim() : '') ||
+    DEFAULT_ABOUT_AVATAR_URL;
+  const custom = u.aboutAvatar != null ? String(u.aboutAvatar).trim() : '';
+  const src = custom || builtin;
+  function showPhoto() {
+    img.classList.remove('hidden');
+    fb.classList.add('hidden');
+  }
+  function showInitials() {
+    img.classList.add('hidden');
+    fb.classList.remove('hidden');
+  }
+  img.onload = showPhoto;
+  img.onerror = showInitials;
+  img.src = src;
+  if (img.complete && img.naturalWidth > 0) showPhoto();
+}
+
+const TESTIMONIALS_DEFAULT = [
+  { name:'Learner', role:'Workshop participant', country:'🇮🇳', text:'You brought simplicity to the perception of AI.', avatar:'WP' },
+  { name:'Learner', role:'Live session', country:'🇮🇳', text:'Wonderful articulation.', avatar:'LS' },
+  { name:'Learner', role:'Training cohort', country:'🇮🇳', text:'Prompting techniques were well explained. Very nice session. Interactive.', avatar:'TC' },
+  { name:'Learner', role:'Professional', country:'🇮🇳', text:'Gaining a clearer understanding of the subject and learning how to apply the concepts practically in real-world situations.', avatar:'PR' },
+  { name:'Learner', role:'Entrepreneur', country:'🇮🇳', text:'How to use AI to be different and build business.', avatar:'EN' },
+  { name:'Learner', role:'Workshop participant', country:'🇮🇳', text:'Cleared my doubts and helped me use AI better.', avatar:'W2' },
+  { name:'Learner', role:'Student', country:'🇮🇳', text:'I got to understand AI more clearly and developed a good interest in AI.', avatar:'ST' },
+  { name:'Learner', role:'Course attendee', country:'🇮🇳', text:'It was a really eye-opening course that helped me learn so much about AI in such little time.', avatar:'CA' },
+  { name:'Learner', role:'Workshop participant', country:'🇮🇳', text:'The level of information and experience Raul holds is on another level.', avatar:'W3' },
+  { name:'Learner', role:'Live session', country:'🇮🇳', text:'You are a true rockstar at this age.', avatar:'RS' },
+  { name:'Learner', role:'Corporate session', country:'🇮🇳', text:'Extremely informative and well presented.', avatar:'CS' },
+  { name:'Learner', role:'Interactive workshop', country:'🇮🇳', text:'The session was very interactive and awesome.', avatar:'IW' },
+  { name:'Learner', role:'Training participant', country:'🇮🇳', text:'Amazing knowledge and learning from him.', avatar:'TP' },
+  { name:'Learner', role:'Prospective trainee', country:'🇮🇳', text:'Very interesting session. Will definitely do training.', avatar:'PT' },
+];
+
+function getTestimonialsArray() {
+  try {
+    const p = window.__siteConfig && window.__siteConfig.testimonials;
+    if (!Array.isArray(p) || p.length < 4) throw new Error('use default');
+    for (const x of p) {
+      if (!x || typeof x.text !== 'string' || typeof x.name !== 'string') throw new Error('bad item');
+    }
+    return p;
+  } catch {
+    return JSON.parse(JSON.stringify(TESTIMONIALS_DEFAULT));
+  }
+}
+
+const colors = ['#0038FF','#7c3aed','#0d9488','#16a34a','#ea580c','#db2777','#CCFF00','#f59e0b'];
+
+function escAttr(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function escInputAttr(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+}
+
+function escTextarea(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+}
+
+function makeCard(t) {
+  const col = colors[Math.floor(Math.random()*colors.length)];
+  const txtCol = col === '#CCFF00' ? '#000' : '#fff';
+  return `<div class="w-44 shrink-0 rounded-2xl bg-[#111] border border-white/10 p-4">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0" style="background:${col};color:${txtCol}">${escAttr(t.avatar)}</div>
+      <div>
+        <p class="text-white text-xs font-bold leading-none">${escAttr(t.name)} <span class="text-[10px]">${escAttr(t.country)}</span></p>
+        <p class="text-white/40 text-[10px] mt-0.5">${escAttr(t.role)}</p>
+      </div>
+    </div>
+    <p class="text-white/70 text-xs leading-relaxed">"${escAttr(t.text)}"</p>
+  </div>`;
+}
+
+function fillColumn(id, items) {
+  const col = document.getElementById(id);
+  if (!col) return;
+  let html = '';
+  [...items, ...items].forEach(t => html += makeCard(t));
+  col.innerHTML = html;
+}
+
+function refillTestimonialMarquee() {
+  const testimonials = getTestimonialsArray();
+  fillColumn('col1', testimonials.slice(0,6));
+  fillColumn('col2', testimonials.slice(3,9));
+  fillColumn('col3', testimonials.slice(6,12));
+  fillColumn('col4', testimonials.slice(0,8));
+}
+
+// ── Session popups + published schedule (assets/public-course-state.json) ─
+const DEFAULT_PUBLIC_COURSE = Object.freeze({ version: 1, releasedThrough: 2, liveSession: null });
+
+function normalizePublishedCourse(obj) {
+  const o = obj && typeof obj === 'object' ? obj : {};
+  let r = parseInt(o.releasedThrough, 10);
+  if (Number.isNaN(r) || r < 1) r = 1;
+  if (r > 9) r = 9;
+  let L = o.liveSession;
+  if (L != null && L !== '') {
+    const ln = parseInt(L, 10);
+    L = Number.isNaN(ln) || ln < 1 || ln > 9 ? null : ln;
+  } else {
+    L = null;
+  }
+  return { version: 1, releasedThrough: r, liveSession: L };
+}
+
+async function loadPublishedCourse() {
+  try {
+    const res = await fetch(window.__TC_ASSETS + '/public-course-state.json', { cache: 'no-store' });
+    if (res.ok) {
+      const j = await res.json();
+      return normalizePublishedCourse(j);
+    }
+  } catch (_) {}
+  return normalizePublishedCourse(DEFAULT_PUBLIC_COURSE);
+}
+
+function getReleasedThrough() {
+  const c = window.__publicCourse;
+  return c && c.releasedThrough != null ? +c.releasedThrough : 1;
+}
+
+function getLiveSession() {
+  const c = window.__publicCourse;
+  const L = c && c.liveSession;
+  return L != null && L !== '' ? +L : null;
+}
+
+function readSessionLinksMap() {
+  const o = window.__siteConfig && window.__siteConfig.sessionLinks;
+  return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+}
+
+function applySessionLinksToDom() {
+  const map = readSessionLinksMap();
+  document.querySelectorAll('.session-article[data-session-id]').forEach(el => {
+    const id = el.getAttribute('data-session-id');
+    el.setAttribute('data-session-video', '');
+    el.setAttribute('data-session-extra', '');
+    el.removeAttribute('data-session-image');
+    el.removeAttribute('data-session-popup');
+    const row = map[id];
+    if (!row || typeof row !== 'object') return;
+    if (typeof row.video === 'string' && row.video.trim()) el.setAttribute('data-session-video', row.video.trim());
+    if (typeof row.extra === 'string' && row.extra.trim()) el.setAttribute('data-session-extra', row.extra.trim());
+    if (typeof row.image === 'string' && row.image.trim()) el.setAttribute('data-session-image', row.image.trim());
+    if (typeof row.popupNote === 'string' && row.popupNote.trim()) el.setAttribute('data-session-popup', row.popupNote.trim());
+  });
+}
+
+function sessionIsUnlocked(id) {
+  return +id <= getReleasedThrough();
+}
+
+function readMysterySettings() {
+  const o = window.__siteConfig && window.__siteConfig.mysterySettings;
+  return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+}
+
+function getMysterySettingsMerged() {
+  const s = readMysterySettings();
+  const un = parseInt(s.unlockSession, 10);
+  return {
+    revealNow: !!s.revealNow,
+    autoRevealAfterSession: s.autoRevealAfterSession != null ? String(s.autoRevealAfterSession).trim() : '',
+    displayName: (s.displayName != null ? String(s.displayName) : 'Ishan').trim() || 'Ishan',
+    imageUrl: (s.imageUrl != null ? String(s.imageUrl) : '').trim(),
+    headline: (s.headline != null ? String(s.headline) : '').trim(),
+    tagline: (s.tagline != null ? String(s.tagline) : '').trim(),
+    subline: (s.subline != null ? String(s.subline) : '').trim(),
+    foot1: (s.foot1 != null ? String(s.foot1) : '').trim(),
+    foot2: (s.foot2 != null ? String(s.foot2) : '').trim(),
+    stat1: (s.stat1 != null ? String(s.stat1) : '').trim(),
+    stat2: (s.stat2 != null ? String(s.stat2) : '').trim(),
+    stat3: (s.stat3 != null ? String(s.stat3) : '').trim(),
+    stat4: (s.stat4 != null ? String(s.stat4) : '').trim(),
+    unlockSession: un >= 1 && un <= 9 ? String(un) : '5',
+  };
+}
+
+function isMysteryRevealed() {
+  const s = readMysterySettings();
+  if (s.revealNow === true) return true;
+  const n = parseInt(s.autoRevealAfterSession, 10);
+  if (n >= 1 && n <= 9 && getReleasedThrough() >= n) return true;
+  return false;
+}
+
+function applyMysteryReveal() {
+  const section = document.getElementById('mystery');
+  if (!section) return;
+  const m = getMysterySettingsMerged();
+  const revealed = isMysteryRevealed();
+  const name = m.displayName;
+
+  section.classList.toggle('mystery-section--revealed', revealed);
+
+  const elBadge = document.getElementById('mystery-badge');
+  const elHeadline = document.getElementById('mystery-headline');
+  const elTag = document.getElementById('mystery-tagline');
+  const elSub = document.getElementById('mystery-subline');
+  const elF1 = document.getElementById('mystery-foot-1');
+  const elF2 = document.getElementById('mystery-foot-2');
+  const photo = document.getElementById('mystery-reveal-photo');
+  const initials = document.getElementById('mystery-photo-fallback');
+
+  if (!revealed) {
+    if (elBadge) elBadge.textContent = 'Classified · Co-instructor';
+    if (elHeadline) elHeadline.textContent = 'Identity withheld';
+    if (elTag) {
+      elTag.innerHTML = 'Industry-grade operator · Face &amp; name unlock on <strong class="text-[#CCFF00]">Session ' + m.unlockSession + '</strong>';
+    }
+    if (elSub) {
+      elSub.innerHTML = 'They co-teach several modules — listed as &ldquo;mystery co-instructor&rdquo; in the curriculum above.';
+    }
+    if (elF1) elF1.textContent = 'Raul knows exactly who this is. The reveal is worth showing up for.';
+    if (elF2) elF2.textContent = 'Premium energy. Zero spoilers.';
+    if (photo) {
+      photo.removeAttribute('src');
+      photo.style.display = 'none';
+    }
+    if (initials) initials.textContent = '';
+    return;
+  }
+
+  if (elBadge) elBadge.textContent = 'Co-instructor · ' + name;
+  if (elHeadline) elHeadline.textContent = m.headline || ('Meet ' + name);
+  if (elTag) elTag.textContent = m.tagline || (name + ' · live labs, N8N, deployment, and build-offs with Raul');
+  if (elSub) elSub.textContent = m.subline || 'You\'ve seen the modules above — this is who was behind the mystery label.';
+  if (elF1) elF1.textContent = m.foot1 || 'The reveal was worth showing up for.';
+  if (elF2) elF2.textContent = m.foot2 || 'Same premium energy — now with a name and a face.';
+
+  const lines = [
+    m.stat1 || ('Co-instructor · ' + name),
+    m.stat2 || 'Focus · Automation, shipping, and hands-on student outcomes',
+    m.stat3 || 'Labs · Docker, N8N, vibe-coded UI, deployment',
+    m.stat4 || ('Identity · ' + name),
+  ];
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('mystery-stat-r' + (i + 1));
+    if (el) el.textContent = lines[i];
+  }
+
+  if (photo && initials) {
+    const url = m.imageUrl;
+    if (url) {
+      photo.onload = () => {
+        photo.style.display = 'block';
+        initials.textContent = '';
+      };
+      photo.onerror = () => {
+        photo.style.display = 'none';
+        initials.textContent = name.slice(0, 2).toUpperCase();
+      };
+      photo.src = url;
+      if (photo.complete && photo.naturalWidth > 0) {
+        photo.style.display = 'block';
+        initials.textContent = '';
+      }
+    } else {
+      photo.removeAttribute('src');
+      photo.style.display = 'none';
+      initials.textContent = name.split(/\s+/).map(p => p[0]).join('').toUpperCase().slice(0, 3) || '?';
+    }
+  }
+}
+
+function patchSessionCardChrome(article) {
+  const id = article.getAttribute('data-session-id');
+  if (!id) return;
+  const n = +id;
+  const R = getReleasedThrough();
+  const L = getLiveSession();
+  const unlocked = sessionIsUnlocked(id);
+  const isLive = L === n;
+  const doneVisual = n < R;
+  const video = (article.getAttribute('data-session-video') || '').trim();
+  const extra = (article.getAttribute('data-session-extra') || '').trim();
+
+  const pill = article.querySelector('.session-status-pill');
+  if (pill) {
+    pill.className = 'session-status-pill inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md border';
+    if (!unlocked) {
+      pill.textContent = 'Soon';
+      pill.classList.add('border-zinc-600/60', 'text-zinc-500');
+    } else if (isLive) {
+      pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live now';
+      pill.classList.add('border-emerald-500/40', 'text-emerald-400');
+    } else if (doneVisual) {
+      pill.textContent = 'Complete ✓';
+      pill.classList.add('border-[#CCFF00]/25', 'text-[#CCFF00]/95', 'bg-[#CCFF00]/10');
+    } else {
+      pill.textContent = 'Available';
+      pill.classList.add('border-sky-500/35', 'text-sky-300/90');
+    }
+  }
+
+  const vA = article.querySelector('.session-card-video');
+  if (vA) {
+    const on = unlocked && !!video;
+    vA.href = on ? video : '#';
+    if (on) {
+      vA.target = '_blank';
+      vA.rel = 'noopener noreferrer';
+    } else {
+      vA.removeAttribute('target');
+      vA.removeAttribute('rel');
+    }
+    vA.classList.toggle('session-card-link--off', !on);
+    vA.setAttribute('aria-disabled', on ? 'false' : 'true');
+    vA.textContent = !unlocked ? 'Locked' : (!video ? 'Soon' : (isLive ? 'Watch live →' : 'Watch →'));
+  }
+
+  const imgUrl = (article.getAttribute('data-session-image') || '').trim();
+  const imgEl = article.querySelector('.session-icon-img');
+  const fbEl = article.querySelector('.session-icon-fallback');
+  if (imgEl && fbEl) {
+    imgEl.onerror = () => { imgEl.classList.add('hidden'); fbEl.classList.remove('hidden'); };
+    imgEl.onload = () => { imgEl.classList.remove('hidden'); fbEl.classList.add('hidden'); };
+    if (imgUrl) {
+      imgEl.src = imgUrl;
+    } else {
+      imgEl.removeAttribute('src');
+      imgEl.classList.add('hidden');
+      fbEl.classList.remove('hidden');
+    }
+  }
+
+  const eA = article.querySelector('.session-card-extra');
+  if (eA) {
+    const hasEx = !!extra;
+    eA.classList.toggle('hidden', !hasEx);
+    if (!hasEx) return;
+    const on = unlocked && !!extra;
+    eA.href = on ? extra : '#';
+    if (on) {
+      eA.target = '_blank';
+      eA.rel = 'noopener noreferrer';
+    } else {
+      eA.removeAttribute('target');
+      eA.removeAttribute('rel');
+    }
+    eA.classList.toggle('session-card-link--off', !on);
+    eA.setAttribute('aria-disabled', on ? 'false' : 'true');
+    eA.textContent = !unlocked ? 'Locked' : 'Extra →';
+  }
+}
+
+function applySessionArticleStates() {
+  document.querySelectorAll('.session-article[data-session-id]').forEach(article => {
+    const id = article.getAttribute('data-session-id');
+    const n = +id;
+    const R = getReleasedThrough();
+    const unlocked = n <= R;
+    const doneVisual = n < R;
+    article.classList.remove('session-article--locked', 'session-article--todo', 'session-article--done');
+    if (!unlocked) article.classList.add('session-article--locked');
+    else if (doneVisual) article.classList.add('session-article--done');
+    else article.classList.add('session-article--todo');
+    patchSessionCardChrome(article);
+  });
+  applyMysteryReveal();
+}
+
+function dismissVisitorPopup() {
+  document.getElementById('aca-vpopup-back')?.classList.remove('open');
+}
+
+function openVisitorPopup() {
+  const raw = window.__siteConfig && window.__siteConfig.visitorPopup;
+  const p = raw && typeof raw === 'object' ? raw : {};
+  if (!p.enabled) return;
+  const dismissed = p.oncePerSession !== false && sessionStorage.getItem('tc_aca_vpopup_done');
+  if (dismissed) return;
+  const titleEl = document.getElementById('aca-vpopup-title');
+  const bodyEl = document.getElementById('aca-vpopup-body');
+  const ctaEl = document.getElementById('aca-vpopup-cta');
+  const u = readSiteUrls();
+  if (titleEl) titleEl.textContent = p.title != null ? String(p.title) : '';
+  if (bodyEl) {
+    bodyEl.innerHTML = '';
+    if (p.bodyHtml !== false) bodyEl.innerHTML = p.body != null ? String(p.body) : '';
+    else bodyEl.textContent = p.body != null ? String(p.body) : '';
+  }
+  if (ctaEl) {
+    ctaEl.textContent = p.ctaLabel != null ? String(p.ctaLabel) : 'OK';
+    const href = (p.ctaUrl != null && String(p.ctaUrl).trim()) || (u.website || DEFAULT_SITE_URLS.website || '#');
+    ctaEl.setAttribute('href', href);
+  }
+  document.getElementById('aca-vpopup-back')?.classList.add('open');
+}
+
+function scheduleVisitorPopup() {
+  const raw = window.__siteConfig && window.__siteConfig.visitorPopup;
+  const p = raw && typeof raw === 'object' ? raw : {};
+  if (!p.enabled) return;
+  const delay = Math.max(0, (Number(p.delaySec) || 0) * 1000);
+  setTimeout(openVisitorPopup, delay);
+}
+
+document.getElementById('aca-vpopup-x')?.addEventListener('click', () => {
+  sessionStorage.setItem('tc_aca_vpopup_done', '1');
+  dismissVisitorPopup();
+});
+document.getElementById('aca-vpopup-back')?.addEventListener('click', (e) => {
+  if (e.target.id === 'aca-vpopup-back') {
+    sessionStorage.setItem('tc_aca_vpopup_done', '1');
+    dismissVisitorPopup();
+  }
+});
+document.getElementById('aca-vpopup-cta')?.addEventListener('click', () => {
+  sessionStorage.setItem('tc_aca_vpopup_done', '1');
+  dismissVisitorPopup();
+});
+
+(async function bootstrapAcademyData() {
+  await loadSiteConfig();
+  applySiteContent();
+  applySiteUrls();
+  applyAboutAvatar();
+  refillTestimonialMarquee();
+  applySessionLinksToDom();
+  window.__publicCourse = await loadPublishedCourse();
+  applySessionArticleStates();
+  scheduleVisitorPopup();
+})();
+
+const sessionDetailModal = document.getElementById('session-detail-modal');
+const sessionDetailLinks = document.getElementById('session-detail-links');
+const sessionDetailBullets = document.getElementById('session-detail-bullets');
+const sessionDetailLocked = document.getElementById('session-detail-locked-msg');
+const sessionDetailFinale = document.getElementById('session-detail-finale-jump');
+let sessionModalArticle = null;
+
+function closeSessionModal() {
+  sessionDetailModal?.classList.remove('open');
+  sessionModalArticle = null;
+}
+
+function buildSessionLinkRow(label, url, locked, emptyHint) {
+  const safe = (url || '').trim();
+  if (locked) {
+    return `<p class="text-zinc-500 text-xs">${label}: unlock the previous session to access links.</p>`;
+  }
+  if (safe) {
+    return `<a href="https://airealm.pro/ThinkCraft/$%7BescAttr(safe)%7D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0038FF] text-white text-sm font-semibold px-4 py-3 hover:opacity-95 transition-opacity">${escAttr(label)} →</a>`;
+  }
+  return `<p class="text-zinc-500 text-xs rounded-lg border border-zinc-700/80 bg-zinc-800/40 px-3 py-2">${escAttr(emptyHint)}</p>`;
+}
+
+function openSessionModal(article) {
+  if (!sessionDetailModal || !article) return;
+  sessionModalArticle = article;
+  const id = article.getAttribute('data-session-id');
+  const unlocked = sessionIsUnlocked(id);
+  const video = (article.getAttribute('data-session-video') || '').trim();
+  const extra = (article.getAttribute('data-session-extra') || '').trim();
+
+  document.getElementById('session-detail-label').textContent = 'Session ' + String(id).padStart(2, '0');
+  const h3 = article.querySelector('h3');
+  document.getElementById('session-detail-title').textContent = h3 ? h3.textContent.trim() : '';
+  const tm = article.querySelector('time');
+  document.getElementById('session-detail-date').textContent = tm ? tm.textContent.trim() : '';
+
+  if (!unlocked) {
+    sessionDetailLocked.classList.remove('hidden');
+    sessionDetailLocked.textContent = 'This session is not in the published schedule yet. The organiser updates assets/public-course-state.json (releasedThrough / liveSession) in the Academy admin app and uploads it next to the live site when the cohort is ready.';
+  } else {
+    sessionDetailLocked.classList.add('hidden');
+  }
+
+  const ul = article.querySelector('.session-bullets');
+  if (ul && ul.children.length) {
+    sessionDetailBullets.innerHTML = '<p class="text-zinc-500 text-[10px] font-mono uppercase tracking-wider mb-1">What we cover</p><ul class="session-bullets">' + ul.innerHTML + '</ul>';
+  } else {
+    sessionDetailBullets.innerHTML = '<p class="text-zinc-500 text-xs">Live session — details on the card above.</p>';
+  }
+
+  const popupNote = (article.getAttribute('data-session-popup') || '').trim();
+  const popupWrap = document.getElementById('session-detail-popup');
+  const popupBody = popupWrap?.querySelector('.session-detail-popup-body');
+  if (popupWrap && popupBody) {
+    if (popupNote) {
+      popupWrap.classList.remove('hidden');
+      popupBody.textContent = popupNote;
+    } else {
+      popupWrap.classList.add('hidden');
+      popupBody.textContent = '';
+    }
+  }
+
+  let linksHtml = '';
+  if (!unlocked) {
+    linksHtml = '<p class="text-zinc-500 text-xs">Recording and resource links appear when this session is included in the public schedule.</p>';
+  } else {
+    linksHtml += buildSessionLinkRow('Watch recording / live', video, false, 'Recording or stream link not set yet — add it under Session links in the Academy admin (site-config.json), or check the WhatsApp channel.');
+    linksHtml += buildSessionLinkRow('Slides, repo, or extra', extra, false, 'Optional second link not set.');
+  }
+  sessionDetailLinks.innerHTML = linksHtml;
+
+  sessionDetailFinale.classList.toggle('hidden', id !== '9');
+
+  sessionDetailModal.classList.add('open');
+}
+
+document.getElementById('session-detail-close')?.addEventListener('click', closeSessionModal);
+sessionDetailModal?.addEventListener('click', (e) => {
+  if (e.target === sessionDetailModal) closeSessionModal();
+});
+document.querySelector('#session-detail-modal > div')?.addEventListener('click', (e) => e.stopPropagation());
+
+document.querySelector('.n8n-flow-chain')?.addEventListener('click', (e) => {
+  if (e.target.closest('.session-card-link--off')) {
+    e.preventDefault();
+    return;
+  }
+  const btn = e.target.closest('.session-open-btn');
+  if (!btn) return;
+  const art = btn.closest('.session-article');
+  if (art) openSessionModal(art);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sessionDetailModal?.classList.contains('open')) closeSessionModal();
+});
+
+document.getElementById('session-detail-finale-jump')?.addEventListener('click', () => {
+  closeSessionModal();
+});
+
+// ── Academy Control embed (?tc_admin=1) — click-to-edit in iframe ───────
+(function tcAdminEmbedBridge() {
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get('tc_admin') !== '1') return;
+    document.documentElement.classList.add('tc-admin-embed');
+    var st = document.createElement('style');
+    st.textContent =
+      '.tc-admin-embed [data-editable],.tc-admin-embed [data-site-url]{cursor:crosshair!important;outline:2px dashed rgba(204,255,0,.45)!important;outline-offset:3px!important}' +
+      '.tc-admin-embed a[data-site-url]{pointer-events:none!important}';
+    document.head.appendChild(st);
+    function send(payload) {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(Object.assign({ type: 'TCA_EDIT', source: 'thinkcraft-academy' }, payload), '*');
+        }
+      } catch (e) {}
+    }
+    document.addEventListener(
+      'click',
+      function (e) {
+        var a = e.target.closest('a[data-site-url]');
+        if (a) {
+          e.preventDefault();
+          e.stopPropagation();
+          send({
+            kind: 'url',
+            key: a.getAttribute('data-site-url'),
+            label: a.getAttribute('data-site-url'),
+            value: (a.getAttribute('href') || '').trim(),
+          });
+          return;
+        }
+        var t = e.target.closest('[data-editable]');
+        if (!t) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var key = t.getAttribute('data-editable');
+        var isHtml = t.getAttribute('data-editable-html') === 'true';
+        var label = t.getAttribute('data-admin-label') || key;
+        var val = isHtml ? t.innerHTML : t.textContent;
+        send({ kind: 'content', key: key, label: label, value: val, isHtml: !!isHtml });
+      },
+      true
+    );
+    window.addEventListener('message', function (ev) {
+      var d = ev.data;
+      if (!d || d.type !== 'TCA_APPLY' || d.source !== 'thinkcraft-control') return;
+      try {
+        if (d.siteConfig && typeof d.siteConfig === 'object') {
+          window.__siteConfig = JSON.parse(JSON.stringify(d.siteConfig));
+          applySiteContent();
+          applySiteUrls();
+          applyAboutAvatar();
+          refillTestimonialMarquee();
+          applySessionLinksToDom();
+          applyMysteryReveal();
+        }
+        if (d.publicCourse && typeof d.publicCourse === 'object') {
+          window.__publicCourse = normalizePublishedCourse(d.publicCourse);
+          applySessionArticleStates();
+        }
+      } catch (err) {}
+    });
+  } catch (_) {}
+})();
+
+// ── Stars bg ──────────────────────────────────────
+const starsBg = document.getElementById('stars-bg');
+if (starsBg) {
+  let starsHtml = '';
+  for (let i=0;i<60;i++) {
+    const x = Math.random()*100;
+    const y = Math.random()*100;
+    const s = Math.random()*2+1;
+    const op = Math.random()*.6+.2;
+    starsHtml += `<div class="absolute rounded-full bg-blue-300" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;opacity:${op}"></div>`;
+  }
+  starsBg.innerHTML = starsHtml;
+}
+
+// ── Scroll sticky scale effect for sessions header ─
+const sessionsHeader = document.getElementById('sessions-header');
+if (sessionsHeader) {
+  window.addEventListener('scroll', () => {
+    const rect = sessionsHeader.getBoundingClientRect();
+    if (rect.top <= 0 && rect.bottom >= 0) {
+      const progress = Math.abs(rect.top) / rect.height;
+      const scale = 1 - (progress * 0.2);
+      const rotate = -(progress * 5);
+      sessionsHeader.style.transform = `scale(${Math.max(0.8,scale)}) rotate(${rotate}deg)`;
+      sessionsHeader.style.opacity = Math.max(0, 1 - progress * 1.5);
+    }
+  });
+}
+</script>
+
+</body>
+</html>
